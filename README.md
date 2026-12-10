@@ -14,7 +14,7 @@ Plataforma de gestão do TCC de Publicidade e Propaganda da equipe (cliente: Bal
 | 2 | Missões, Kanban, comentários, colaboradores, histórico, carga de trabalho, página de cada integrante, painel inicial | **Pronta** e no ar |
 | 3 | Disciplinas, entregáveis com peso e nota, orientações → missões, calendário, biblioteca de links | **Pronta** e no ar |
 | 4 | Avisos no site, e-mails pelo Gmail da USCS e lembretes diários de prazo | **Pronta** (configurar o passo 6) |
-| 5 | Indicadores | — |
+| 5 | Indicadores: ritmo semanal, prazos, carga, disciplinas e participação | **Pronta** e no ar (sem SQL novo) |
 | 6 | Mapa da jornada, XP, moedas, conquistas, loja | — |
 | 7 | Revisão final e publicação | — |
 
