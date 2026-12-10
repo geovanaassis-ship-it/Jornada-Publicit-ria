@@ -13,7 +13,7 @@ Plataforma de gestão do TCC de Publicidade e Propaganda da equipe (cliente: Bal
 | 0–1 | Fundação: login por nickname, contas, gestores de contas, perfis, avatares, barra lateral, histórico imutável, RLS | **Pronta** e no ar |
 | 2 | Missões, Kanban, comentários, colaboradores, histórico, carga de trabalho, página de cada integrante, painel inicial | **Pronta** e no ar |
 | 3 | Disciplinas, entregáveis com peso e nota, orientações → missões, calendário, biblioteca de links | **Pronta** e no ar |
-| 4 | Avisos no site, e-mails pelo Gmail da USCS e lembretes diários de prazo | **Pronta** (rodar `20261210000004_notifications.sql` e configurar o passo 6) |
+| 4 | Avisos no site, e-mails pelo Gmail da USCS e lembretes diários de prazo | **Pronta** (configurar o passo 6) |
 | 5 | Indicadores | — |
 | 6 | Mapa da jornada, XP, moedas, conquistas, loja | — |
 | 7 | Revisão final e publicação | — |
@@ -38,6 +38,7 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 | `20261210000002_missions.sql` | 2: missões e carga de trabalho |
 | `20261210000003_academic.sql` | 3: disciplinas, entregáveis, orientações e biblioteca |
 | `20261210000004_notifications.sql` | 4: avisos e lembretes |
+| `20261210000005_rename_nickname.sql` | Gestores podem alterar o nickname de um integrante |
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 

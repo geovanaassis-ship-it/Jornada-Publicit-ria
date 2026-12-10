@@ -7,7 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getActionMember } from "@/lib/auth";
 import { friendlyDbError } from "@/lib/errors";
 import type { ActionState } from "@/lib/types";
-import { fieldErrorsOf, newMemberSchema } from "./schemas";
+import { fieldErrorsOf, newMemberSchema, nicknameSchema } from "./schemas";
 import { generateTempPassword } from "./temp-password";
 
 const idSchema = z.string().uuid();
@@ -121,4 +121,21 @@ export async function setMemberManager(memberId: string, manager: boolean): Prom
 
   refresh();
   return { ok: true, message: manager ? "Agora é gestor de contas." : "Deixou de ser gestor de contas." };
+}
+
+export async function renameMember(memberId: string, _prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await requireManager())) return notAllowed();
+  if (!idSchema.safeParse(memberId).success) return { ok: false, message: "Integrante inválido." };
+  const parsed = nicknameSchema.safeParse(formData.get("nickname") ?? "");
+  if (!parsed.success) return { ok: false, fieldErrors: { nickname: parsed.error.issues[0]?.message ?? "Nickname inválido." } };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("admin_set_nickname", { p_id: memberId, p_nickname: parsed.data });
+  if (error) {
+    if (error.code === "PGRST202") return { ok: false, message: "Falta rodar no Supabase o arquivo 20261210000005_rename_nickname.sql." };
+    return { ok: false, message: friendlyDbError(error) };
+  }
+  refresh();
+  revalidatePath("/", "layout");
+  return { ok: true, message: `Nickname alterado para @${parsed.data}. A senha continua a mesma.` };
 }

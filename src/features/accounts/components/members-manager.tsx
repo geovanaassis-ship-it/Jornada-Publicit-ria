@@ -2,15 +2,55 @@
 
 import { useActionState, useState, useTransition } from "react";
 import { toast } from "sonner";
-import { KeyRound, Plus, ShieldCheck, UserX, UserCheck } from "lucide-react";
-import { createMember, resetPassword, setMemberActive, setMemberManager } from "@/features/accounts/actions";
+import { AtSign, KeyRound, Plus, ShieldCheck, UserX, UserCheck } from "lucide-react";
+import { createMember, renameMember, resetPassword, setMemberActive, setMemberManager } from "@/features/accounts/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field, FormMessage } from "@/components/ui/field";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
+import type { ActionState } from "@/lib/types";
 import type { Profile } from "@/lib/types";
+
+function RenameDialog({ member }: { member: Profile }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="secondary" size="sm">
+          <AtSign aria-hidden /> Alterar nickname
+        </Button>
+      </DialogTrigger>
+      <DialogContent title={`Alterar o nickname de ${member.full_name}`} description="É o nome usado para entrar. A senha continua a mesma.">
+        {open ? <RenameForm member={member} onDone={() => setOpen(false)} /> : null}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function RenameForm({ member, onDone }: { member: Profile; onDone: () => void }) {
+  const [state, action] = useActionState<ActionState, FormData>(
+    async (prev, fd) => {
+      const result = await renameMember(member.id, prev, fd);
+      if (result.ok) {
+        toast.success(result.message ?? "Nickname alterado.");
+        onDone();
+      }
+      return result;
+    },
+    { ok: false },
+  );
+  return (
+    <form action={action} className="grid gap-4">
+      <Field label="Novo nickname" htmlFor={`rename-${member.id}`} error={state.fieldErrors?.nickname} hint="Letras sem acento, números, ponto ou _.">
+        <Input id={`rename-${member.id}`} name="nickname" defaultValue={member.nickname} autoComplete="off" autoCapitalize="none" required />
+      </Field>
+      {!state.ok && state.message ? <FormMessage message={state.message} /> : null}
+      <SubmitButton pendingText="Salvando...">Salvar nickname</SubmitButton>
+    </form>
+  );
+}
 
 function TempPasswordNotice({ nickname, password }: { nickname: string; password: string }) {
   return (
@@ -124,8 +164,10 @@ function MemberRow({ member, meId, managerCount }: { member: Profile; meId: stri
         </div>
       </div>
 
-      {!isMe && (
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
+        <RenameDialog member={member} />
+        {!isMe && (
+          <>
           {member.is_active && (
             <Dialog onOpenChange={(open) => !open && setTempPassword(null)}>
               <DialogTrigger asChild>
@@ -159,8 +201,9 @@ function MemberRow({ member, meId, managerCount }: { member: Profile; meId: stri
           <Button variant="ghost" size="sm" disabled={pending} onClick={() => run(() => setMemberActive(member.id, !member.is_active))}>
             {member.is_active ? <><UserX aria-hidden /> Desativar</> : <><UserCheck aria-hidden /> Reativar</>}
           </Button>
-        </div>
-      )}
+          </>
+        )}
+      </div>
     </li>
   );
 }
