@@ -3,82 +3,123 @@ import Link from "next/link";
 import { requireMember } from "@/lib/auth";
 import { greeting } from "@/lib/dates";
 import { listMembers } from "@/features/profile/queries";
-import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
+import { listBoardMissions, listRecentActivity, listWorkload } from "@/features/missions/queries";
+import { completedWithin, dueState } from "@/features/missions/model";
+import { describeMissionEntry } from "@/features/missions/history";
+import { toMemberLite } from "@/features/missions/member-lite";
+import { NewMissionDialog } from "@/features/missions/components/new-mission-dialog";
+import { TeamWorkload } from "@/features/missions/components/team-workload";
+import { WorkloadBar } from "@/features/missions/components/workload-bar";
+import { MissionList, byDueDate } from "@/features/missions/components/mission-list";
 
 export const metadata: Metadata = { title: "Início" };
 
-const ROADMAP = [
-  { label: "Contas, perfis e avatares", ready: true },
-  { label: "Missões, Kanban e carga de trabalho", ready: false },
-  { label: "Disciplinas, entregáveis, calendário e orientações", ready: false },
-  { label: "Avisos por e-mail", ready: false },
-  { label: "Indicadores", ready: false },
-  { label: "Mapa da jornada, conquistas e loja", ready: false },
-];
+const when = new Intl.DateTimeFormat("pt-BR", {
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "America/Sao_Paulo",
+});
+
+function Panel({ title, id, children, action }: { title: string; id: string; children: React.ReactNode; action?: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="rounded-panel border border-line bg-surface p-5">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 id={id} className="text-lg font-bold">{title}</h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Stat({ label, value, note, tone = "ink" }: { label: string; value: number; note: string; tone?: "ink" | "signal" | "island" }) {
+  const color = tone === "signal" ? "text-signal" : tone === "island" ? "text-island" : "text-ink";
+  return (
+    <div className="rounded-panel border border-line bg-surface p-4">
+      <p className="text-sm text-ink-soft">{label}</p>
+      <p className={`font-display text-3xl font-extrabold tabular-nums ${color}`}>{value}</p>
+      <p className="text-xs text-ink-soft">{note}</p>
+    </div>
+  );
+}
 
 export default async function HomePage() {
   const me = await requireMember();
-  const crew = await listMembers();
+  const [crew, missions, workload, activity] = await Promise.all([
+    listMembers(),
+    listBoardMissions(),
+    listWorkload(),
+    listRecentActivity(8),
+  ]);
   const firstName = me.full_name.split(" ")[0];
+  const open = missions.filter((m) => m.status !== "concluida");
+  const overdue = open.filter((m) => dueState(m.due_date, m.status) === "atrasada");
+  const doneThisWeek = completedWithin(missions, 7);
+  const mine = open.filter((m) => m.owner_id === me.id || m.collaborator_ids.includes(me.id)).sort(byDueDate);
+  const myLoad = workload.find((w) => w.profile_id === me.id);
+  const names = Object.fromEntries(crew.map((m) => [m.id, m.full_name]));
+  const titles = new Map(missions.map((m) => [m.id, m.title]));
 
   return (
     <>
-      <h1 className="text-3xl font-extrabold sm:text-4xl">
-        {greeting()}, {firstName}.
-      </h1>
-      <p className="mt-2 max-w-2xl text-ink-soft">
-        Seis trajetórias individuais. Uma jornada coletiva. Um destino: a formação em Publicidade e
-        Propaganda.
-      </p>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">
+            {greeting()}, {firstName}.
+          </h1>
+          <p className="mt-2 max-w-2xl text-ink-soft">Seis trajetórias individuais. Uma jornada coletiva.</p>
+        </div>
+        <NewMissionDialog members={crew.map(toMemberLite)} workload={workload} defaultOwnerId={me.id} />
+      </div>
 
-      <section aria-labelledby="tripulacao-inicio" className="mt-10">
-        <h2 id="tripulacao-inicio" className="text-xl font-bold">
-          Tripulação
-        </h2>
-        <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {crew.map((m) => (
-            <li key={m.id}>
-              <Link
-                href={`/equipe/${m.nickname}`}
-                className="flex flex-col items-center gap-2 rounded-panel p-2 text-center hover:bg-surface"
-              >
-                <ExplorerAvatar appearance={m.avatar} size={72} title={`Avatar de ${m.full_name}`} />
-                <span className="text-sm font-bold">{m.full_name.split(" ")[0]}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="Missões abertas" value={open.length} note="da equipe toda" />
+        <Stat label="Atrasadas" value={overdue.length} note="prazo já passou" tone={overdue.length ? "signal" : "ink"} />
+        <Stat label="Concluídas" value={doneThisWeek.length} note="nos últimos 7 dias" tone="island" />
+        <div className="rounded-panel border border-line bg-surface p-4">
+          <p className="mb-2 text-sm text-ink-soft">Minha carga</p>
+          <WorkloadBar openEffort={myLoad?.open_effort ?? 0} capacity={myLoad?.weekly_capacity ?? me.weekly_capacity} />
+        </div>
+      </div>
 
-      <section aria-labelledby="construcao" className="mt-10 rounded-panel border-2 border-ink bg-surface p-5 sm:p-6">
-        <h2 id="construcao" className="text-xl font-bold">
-          A plataforma está sendo construída por etapas
-        </h2>
-        <p className="mt-1 text-ink-soft">
-          Este painel vai mostrar prazos, tarefas e alertas assim que o módulo de missões entrar no
-          ar.
-        </p>
-        <ol className="mt-4 grid gap-2">
-          {ROADMAP.map((step, i) => (
-            <li key={step.label} className="flex items-center gap-3">
-              <span
-                className={
-                  step.ready
-                    ? "grid size-7 place-items-center rounded-full bg-island text-sm font-bold text-white"
-                    : "grid size-7 place-items-center rounded-full border-2 border-line text-sm font-bold text-ink-faint"
-                }
-                aria-hidden
-              >
-                {i + 1}
-              </span>
-              <span className={step.ready ? "font-bold" : "text-ink-soft"}>
-                {step.label}
-                <span className="sr-only">{step.ready ? " (pronto)" : " (em breve)"}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="grid content-start gap-6">
+          <Panel
+            title="Minhas missões"
+            id="minhas"
+            action={<Link href="/missoes?de=minhas" className="text-sm font-bold text-ocean hover:underline">Ver no quadro</Link>}
+          >
+            <MissionList missions={mine.slice(0, 8)} empty="Você não tem missões abertas. Crie uma ou pegue uma do quadro." />
+          </Panel>
+          <Panel title="Atividade recente" id="atividade">
+            {activity.length === 0 ? (
+              <p className="text-sm text-ink-soft">Nada por aqui ainda.</p>
+            ) : (
+              <ol className="grid gap-3">
+                {activity.map((e) => {
+                  const phrases = describeMissionEntry(e, names);
+                  if (!phrases.length) return null;
+                  return (
+                    <li key={e.id} className="text-sm">
+                      <strong>{e.actor_id ? (names[e.actor_id] ?? "Ex-integrante").split(" ")[0] : "Sistema"}</strong>{" "}
+                      {phrases.join("; ")} em{" "}
+                      <Link href={`/missoes/${e.entity_id}`} className="font-bold text-ocean hover:underline">
+                        {titles.get(e.entity_id) ?? "uma missão"}
+                      </Link>
+                      <span className="block text-xs text-ink-soft">{when.format(new Date(e.created_at))}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </Panel>
+        </div>
+        <Panel title="Carga da equipe" id="carga">
+          <TeamWorkload members={crew} workload={workload} />
+        </Panel>
+      </div>
     </>
   );
 }

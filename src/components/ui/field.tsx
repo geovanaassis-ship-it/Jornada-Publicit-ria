@@ -15,11 +15,11 @@ export function Field({
   hint?: string;
   error?: string;
   className?: string;
-  children: React.ReactElement<React.ComponentProps<"input">>;
+  children: React.ReactElement<{ id?: string; "aria-invalid"?: boolean; "aria-describedby"?: string }>;
 }) {
   const describedBy = error ? `${htmlFor}-erro` : hint ? `${htmlFor}-dica` : undefined;
   return (
-    <div className={cn("grid gap-1.5", className)}>
+    <div className={cn("grid content-start gap-1.5", className)}>
       <label htmlFor={htmlFor} className="text-sm font-bold text-ink">
         {label}
       </label>

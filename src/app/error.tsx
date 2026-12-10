@@ -19,6 +19,7 @@ export default function Error({ error }: { error: unknown; retry: () => void }) 
         <p className="text-ink-soft">
           Isso costuma acontecer quando a página ficou aberta enquanto o site era atualizado.
           Recarregue e tente de novo. O que você digitou pode precisar ser preenchido outra vez.
+          Se o erro continuar, avise a gestora do site.
         </p>
         <Button onClick={() => window.location.reload()} className="justify-self-start">
           Recarregar a página

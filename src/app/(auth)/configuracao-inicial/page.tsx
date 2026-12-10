@@ -11,25 +11,29 @@ export default async function SetupPage() {
   await connection();
   if (!isSupabaseConfigured()) redirect("/login");
 
-  let hasAccounts = true;
+  let state: "ok" | "missing-tables" | "missing-key" | "has-accounts" = "ok";
   try {
     const { count, error } = await createAdminClient()
       .from("profiles")
       .select("id", { count: "exact", head: true });
-    if (error) {
-      return (
-        <div className="grid gap-3">
-          <h1 className="text-3xl font-bold">Faltam as tabelas do banco</h1>
-          <p className="text-ink-soft">
-            O Supabase está conectado, mas a tabela de perfis não foi encontrada. Rode o arquivo
-            supabase/migrations/20261210000001_foundation.sql no SQL Editor do Supabase (passo 2
-            do README) e recarregue esta página.
-          </p>
-        </div>
-      );
-    }
-    hasAccounts = (count ?? 0) > 0;
+    if (error) state = "missing-tables";
+    else if ((count ?? 0) > 0) state = "has-accounts";
   } catch {
+    state = "missing-key";
+  }
+
+  if (state === "missing-tables") {
+    return (
+      <div className="grid gap-3">
+        <h1 className="text-3xl font-bold">Faltam as tabelas do banco</h1>
+        <p className="text-ink-soft">
+          O Supabase está conectado, mas a tabela de perfis não foi encontrada. Rode os arquivos de
+          supabase/migrations no SQL Editor do Supabase (passo 2 do README) e recarregue esta página.
+        </p>
+      </div>
+    );
+  }
+  if (state === "missing-key") {
     return (
       <div className="grid gap-3">
         <h1 className="text-3xl font-bold">Falta a chave secreta do Supabase</h1>
@@ -40,7 +44,7 @@ export default async function SetupPage() {
       </div>
     );
   }
-  if (hasAccounts) redirect("/login");
+  if (state === "has-accounts") redirect("/login");
 
   return (
     <div className="grid gap-6">

@@ -6,6 +6,9 @@ import { getMemberByNickname } from "@/features/profile/queries";
 import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
 import { buttonVariants } from "@/components/ui/button";
 import { formatDate } from "@/lib/dates";
+import { listMemberMissions, listWorkload } from "@/features/missions/queries";
+import { WorkloadBar } from "@/features/missions/components/workload-bar";
+import { MissionList, byDueDate } from "@/features/missions/components/mission-list";
 
 export async function generateMetadata({ params }: PageProps<"/equipe/[nickname]">): Promise<Metadata> {
   const { nickname } = await params;
@@ -18,6 +21,9 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
   const member = await getMemberByNickname(nickname);
   if (!member) notFound();
   const isMe = member.id === me.id;
+  const [{ owned, helping }, workload] = await Promise.all([listMemberMissions(member.id), listWorkload()]);
+  const load = workload.find((w) => w.profile_id === member.id);
+  const first = member.full_name.split(" ")[0];
 
   return (
     <>
@@ -41,20 +47,26 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
         ) : null}
       </div>
 
-      <dl className="mt-8 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-panel border border-line bg-surface p-4">
-          <dt className="text-sm text-ink-soft">Capacidade semanal</dt>
-          <dd className="font-display text-2xl font-bold">{member.weekly_capacity} pontos</dd>
-        </div>
-      </dl>
-
-      <section aria-labelledby="desempenho" className="mt-8 rounded-panel border-2 border-dashed border-line p-5">
-        <h2 id="desempenho" className="text-xl font-bold">Desempenho e tarefas</h2>
-        <p className="mt-1 text-ink-soft">
-          Carga da semana, tarefas e entregas de {member.full_name.split(" ")[0]} aparecem aqui quando
-          o módulo de missões entrar no ar (próxima fase).
+      <section aria-labelledby="carga" className="mt-8 rounded-panel border border-line bg-surface p-5">
+        <h2 id="carga" className="mb-3 text-xl font-bold">Carga da semana</h2>
+        <WorkloadBar openEffort={load?.open_effort ?? 0} capacity={load?.weekly_capacity ?? member.weekly_capacity} />
+        <p className="mt-2 text-sm text-ink-soft">
+          Soma do esforço das missões abertas em que {isMe ? "você é" : `${first} é`} responsável
+          {load?.overdue_missions ? `, ${load.overdue_missions} com prazo vencido` : ""}. A capacidade é definida
+          {isMe ? " por você em Configurações" : " pela própria pessoa"}.
         </p>
       </section>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <section aria-labelledby="responsavel" className="rounded-panel border border-line bg-surface p-5">
+          <h2 id="responsavel" className="mb-2 text-xl font-bold">Responsável por</h2>
+          <MissionList missions={owned.sort(byDueDate)} empty="Nenhuma missão aberta." />
+        </section>
+        <section aria-labelledby="colaborando" className="rounded-panel border border-line bg-surface p-5">
+          <h2 id="colaborando" className="mb-2 text-xl font-bold">Colaborando em</h2>
+          <MissionList missions={helping.sort(byDueDate)} empty="Nenhuma colaboração aberta." />
+        </section>
+      </div>
     </>
   );
 }

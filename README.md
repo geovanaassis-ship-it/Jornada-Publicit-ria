@@ -10,8 +10,8 @@ Plataforma de gestão do TCC de Publicidade e Propaganda da equipe (cliente: Bal
 
 | Fase | Conteúdo | Situação |
 |---|---|---|
-| 0–1 | Fundação: login por nickname, contas, gestores de contas, perfis, avatares, barra lateral, histórico imutável, RLS | **Pronta** (aguardando conexão do Supabase para teste completo) |
-| 2 | Missões, Kanban, histórico, carga de trabalho, página de cada integrante, dashboard | Próxima |
+| 0–1 | Fundação: login por nickname, contas, gestores de contas, perfis, avatares, barra lateral, histórico imutável, RLS | **Pronta** e no ar |
+| 2 | Missões, Kanban, comentários, colaboradores, histórico, carga de trabalho, página de cada integrante, painel inicial | **Pronta** (rodar `20261210000002_missions.sql`) |
 | 3 | Disciplinas, entregáveis, orientações → missões, calendário, biblioteca | — |
 | 4 | Notificações e e-mails pelo Gmail da USCS | — |
 | 5 | Indicadores | — |
@@ -29,6 +29,13 @@ Plataforma de gestão do TCC de Publicidade e Propaganda da equipe (cliente: Bal
 ### 2. Criar as tabelas
 
 No Supabase, abra **SQL Editor**, cole o conteúdo de cada arquivo de `supabase/migrations/` (em ordem) e clique em **Run**.
+
+Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodou, sempre em ordem:
+
+| Arquivo | Fase |
+|---|---|
+| `20261210000001_foundation.sql` | 0–1: contas e perfis |
+| `20261210000002_missions.sql` | 2: missões e carga de trabalho |
 
 ### 3. Definir o código de configuração
 
