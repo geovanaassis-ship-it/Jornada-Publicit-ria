@@ -29,6 +29,7 @@ export type Mission = {
   status: MissionStatus;
   effort: Effort;
   owner_id: string | null;
+  deliverable_id: string | null;
   due_date: string | null; // AAAA-MM-DD
   position: number;
   created_by: string | null;

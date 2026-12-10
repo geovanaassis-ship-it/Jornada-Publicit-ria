@@ -12,7 +12,10 @@ const MISSING = new Set(["PGRST205", "42P01", "PGRST202"]);
  */
 export const missingMigrations = cache(async (): Promise<string[]> => {
   const supabase = await createClient();
-  const checks: [string, string][] = [["missions", "20261210000002_missions.sql"]];
+  const checks: [string, string][] = [
+    ["missions", "20261210000002_missions.sql"],
+    ["subjects", "20261210000003_academic.sql"],
+  ];
   const missing: string[] = [];
   for (const [table, file] of checks) {
     const { error } = await supabase.from(table).select("id", { head: true, count: "exact" }).limit(1);

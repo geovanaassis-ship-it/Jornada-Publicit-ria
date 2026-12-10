@@ -14,10 +14,16 @@ export function NewMissionDialog({
   members,
   workload,
   defaultOwnerId,
+  deliverables,
+  defaultDeliverableId,
+  label = "Nova missão",
 }: {
   members: MemberLite[];
   workload: Workload[];
   defaultOwnerId?: string;
+  deliverables?: { id: string; title: string }[];
+  defaultDeliverableId?: string;
+  label?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [formKey, setFormKey] = useState(0);
@@ -32,7 +38,7 @@ export function NewMissionDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button>
-          <Plus aria-hidden /> Nova missão
+          <Plus aria-hidden /> {label}
         </Button>
       </DialogTrigger>
       <DialogContent title="Nova missão" className="sm:max-w-xl">
@@ -42,6 +48,8 @@ export function NewMissionDialog({
           members={members}
           workload={workload}
           defaultOwnerId={defaultOwnerId}
+          deliverables={deliverables}
+          defaultDeliverableId={defaultDeliverableId}
           submitLabel="Criar missão"
           onDone={done}
         />

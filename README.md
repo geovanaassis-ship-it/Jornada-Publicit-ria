@@ -11,8 +11,8 @@ Plataforma de gestão do TCC de Publicidade e Propaganda da equipe (cliente: Bal
 | Fase | Conteúdo | Situação |
 |---|---|---|
 | 0–1 | Fundação: login por nickname, contas, gestores de contas, perfis, avatares, barra lateral, histórico imutável, RLS | **Pronta** e no ar |
-| 2 | Missões, Kanban, comentários, colaboradores, histórico, carga de trabalho, página de cada integrante, painel inicial | **Pronta** (rodar `20261210000002_missions.sql`) |
-| 3 | Disciplinas, entregáveis, orientações → missões, calendário, biblioteca | — |
+| 2 | Missões, Kanban, comentários, colaboradores, histórico, carga de trabalho, página de cada integrante, painel inicial | **Pronta** e no ar |
+| 3 | Disciplinas, entregáveis com peso e nota, orientações → missões, calendário, biblioteca de links | **Pronta** (rodar `20261210000003_academic.sql`) |
 | 4 | Notificações e e-mails pelo Gmail da USCS | — |
 | 5 | Indicadores | — |
 | 6 | Mapa da jornada, XP, moedas, conquistas, loja | — |
@@ -36,6 +36,11 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 |---|---|
 | `20261210000001_foundation.sql` | 0–1: contas e perfis |
 | `20261210000002_missions.sql` | 2: missões e carga de trabalho |
+| `20261210000003_academic.sql` | 3: disciplinas, entregáveis, orientações e biblioteca |
+
+Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
+
+A biblioteca guarda **links** (Drive, Canva, Figma, artigos), não arquivos enviados ao site.
 
 ### 3. Definir o código de configuração
 

@@ -35,6 +35,8 @@ export function MissionForm<T>({
   defaultOwnerId,
   submitLabel,
   onDone,
+  deliverables = [],
+  defaultDeliverableId,
 }: {
   action: Action<T>;
   members: MemberLite[];
@@ -43,6 +45,8 @@ export function MissionForm<T>({
   defaultOwnerId?: string;
   submitLabel: string;
   onDone?: (state: ActionState<T>) => void;
+  deliverables?: { id: string; title: string }[];
+  defaultDeliverableId?: string;
 }) {
   const [state, formAction] = useActionState(action, { ok: false });
   const [ownerId, setOwnerId] = useState(mission?.owner_id ?? defaultOwnerId ?? "");
@@ -109,6 +113,20 @@ export function MissionForm<T>({
             ? " Vale conversar com a equipe antes de confirmar."
             : ""}
         </p>
+      ) : null}
+      {deliverables.length ? (
+        <Field label="Entregável" htmlFor="m-deliverable" hint="Opcional. Liga a missão a uma entrega de disciplina.">
+          <Select name="deliverable_id" defaultValue={mission?.deliverable_id ?? defaultDeliverableId ?? ""}>
+            <option value="">Nenhum</option>
+            {deliverables.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.title}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      ) : mission?.deliverable_id ? (
+        <input type="hidden" name="deliverable_id" value={mission.deliverable_id} />
       ) : null}
       {mission ? (
         <Field label="Status" htmlFor="m-status" error={e.status}>

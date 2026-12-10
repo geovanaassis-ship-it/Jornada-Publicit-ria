@@ -1,4 +1,4 @@
--- Testes da Fase 2 (missões). Rodam depois de foundation.test.sql.
+-- Testes da Fase 2 (missões). Rodam depois de 01_foundation.test.sql.
 \set ON_ERROR_STOP on
 \o /dev/null
 reset role;

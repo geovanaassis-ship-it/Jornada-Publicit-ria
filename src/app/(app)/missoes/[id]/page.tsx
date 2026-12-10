@@ -8,6 +8,7 @@ import { getMission, listComments, listMissionHistory, listWorkload } from "@/fe
 import { updateMission } from "@/features/missions/actions";
 import { STATUS_LABELS } from "@/features/missions/model";
 import { toMemberLite } from "@/features/missions/member-lite";
+import { listDeliverables } from "@/features/academic/queries";
 import { MissionForm } from "@/features/missions/components/mission-form";
 import { DueChip, EffortChip } from "@/features/missions/components/mission-chips";
 import { CommentsSection } from "@/features/missions/components/comments-section";
@@ -24,12 +25,13 @@ export default async function MissionPage({ params }: PageProps<"/missoes/[id]">
   await requireMember();
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const [mission, members, workload, comments, history] = await Promise.all([
+  const [mission, members, workload, comments, history, deliverables] = await Promise.all([
     getMission(id),
     listMembers({ includeInactive: true }),
     listWorkload(),
     listComments(id),
     listMissionHistory(id),
+    listDeliverables(),
   ]);
   if (!mission) notFound();
 
@@ -64,6 +66,9 @@ export default async function MissionPage({ params }: PageProps<"/missoes/[id]">
             members={active}
             workload={workload}
             mission={mission}
+            deliverables={deliverables
+              .filter((d) => (!d.archived_at && d.status === "pendente") || d.id === mission.deliverable_id)
+              .map((d) => ({ id: d.id, title: d.title }))}
             submitLabel="Salvar alterações"
           />
         </section>

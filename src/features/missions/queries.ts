@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Mission, Workload } from "./model";
 
 const MISSION_COLUMNS =
-  "id, title, description, status, effort, owner_id, due_date, position, created_by, completed_at, archived_at, created_at, updated_at, mission_collaborators(profile_id)";
+  "id, title, description, status, effort, owner_id, deliverable_id, due_date, position, created_by, completed_at, archived_at, created_at, updated_at, mission_collaborators(profile_id)";
 
 type Row = Omit<Mission, "collaborator_ids"> & { mission_collaborators: { profile_id: string }[] | null };
 

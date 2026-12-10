@@ -7,6 +7,7 @@ import { listMembers } from "@/features/profile/queries";
 import { listBoardMissions, listWorkload } from "@/features/missions/queries";
 import { toMemberLite } from "@/features/missions/member-lite";
 import { KanbanBoard } from "@/features/missions/components/kanban-board";
+import { listDeliverables } from "@/features/academic/queries";
 import { NewMissionDialog } from "@/features/missions/components/new-mission-dialog";
 
 export const metadata: Metadata = { title: "Missões" };
@@ -15,7 +16,8 @@ export default async function MissionsPage({ searchParams }: PageProps<"/missoes
   const me = await requireMember();
   const { de } = await searchParams;
   const onlyMine = de === "minhas";
-  const [missions, members, workload] = await Promise.all([listBoardMissions(), listMembers(), listWorkload()]);
+  const [missions, members, workload, deliverables] = await Promise.all([listBoardMissions(), listMembers(), listWorkload(), listDeliverables()]);
+  const delivOpts = deliverables.filter((d) => !d.archived_at && d.status === "pendente").map((d) => ({ id: d.id, title: d.title }));
   const visible = onlyMine
     ? missions.filter((m) => m.owner_id === me.id || m.collaborator_ids.includes(me.id))
     : missions;
@@ -27,7 +29,7 @@ export default async function MissionsPage({ searchParams }: PageProps<"/missoes
         title="Missões"
         description="Arraste os cartões entre as colunas para atualizar o andamento. Concluídas ficam aqui por 30 dias."
       >
-        <NewMissionDialog members={lite} workload={workload} defaultOwnerId={me.id} />
+        <NewMissionDialog members={lite} workload={workload} defaultOwnerId={me.id} deliverables={delivOpts} />
       </PageHeader>
 
       <nav aria-label="Filtro" className="mb-5 flex gap-2">

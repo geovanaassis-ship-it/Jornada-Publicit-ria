@@ -20,6 +20,7 @@ export const missionSchema = z.object({
     .number()
     .refine((n) => (EFFORTS as readonly number[]).includes(n), "Escolha o esforço na escala."),
   owner_id: optionalUuid,
+  deliverable_id: optionalUuid,
   due_date: optionalDate,
   status: z.enum(MISSION_STATUSES).default("a_fazer"),
   collaborator_ids: z.array(z.string().uuid()).max(20).default([]),
@@ -34,6 +35,7 @@ export function parseMissionForm(formData: FormData) {
     description: formData.get("description") ?? "",
     effort: formData.get("effort") ?? "",
     owner_id: formData.get("owner_id") ?? "",
+    deliverable_id: formData.get("deliverable_id") ?? "",
     due_date: formData.get("due_date") ?? "",
     status: formData.get("status") || undefined,
     collaborator_ids: formData.getAll("collaborator_ids").map(String),

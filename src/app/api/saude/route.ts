@@ -3,7 +3,10 @@ import { isSupabaseConfigured } from "@/lib/env";
 
 // Verificação pública do banco: diz só se cada tabela existe (sim/não).
 // Não devolve nenhum dado, nome ou contagem.
-const TABLES = ["profiles", "activity_log", "missions", "mission_collaborators", "mission_comments", "member_workload"];
+const TABLES = [
+  "profiles", "activity_log", "missions", "mission_collaborators", "mission_comments", "member_workload",
+  "subjects", "deliverables", "guidance_sessions", "guidance_items", "library_links",
+];
 
 export async function GET() {
   if (!isSupabaseConfigured()) {
