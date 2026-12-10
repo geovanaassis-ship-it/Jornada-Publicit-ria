@@ -13,9 +13,21 @@ export default async function SetupPage() {
 
   let hasAccounts = true;
   try {
-    const { count } = await createAdminClient()
+    const { count, error } = await createAdminClient()
       .from("profiles")
       .select("id", { count: "exact", head: true });
+    if (error) {
+      return (
+        <div className="grid gap-3">
+          <h1 className="text-3xl font-bold">Faltam as tabelas do banco</h1>
+          <p className="text-ink-soft">
+            O Supabase está conectado, mas a tabela de perfis não foi encontrada. Rode o arquivo
+            supabase/migrations/20261210000001_foundation.sql no SQL Editor do Supabase (passo 2
+            do README) e recarregue esta página.
+          </p>
+        </div>
+      );
+    }
     hasAccounts = (count ?? 0) > 0;
   } catch {
     return (
