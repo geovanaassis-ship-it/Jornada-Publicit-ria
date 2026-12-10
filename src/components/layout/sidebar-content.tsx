@@ -24,10 +24,12 @@ function isActive(pathname: string, href: string) {
 export function SidebarContent({
   me,
   crew,
+  unread = 0,
   onNavigate,
 }: {
   me: CrewMember;
   crew: CrewMember[];
+  unread?: number;
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
@@ -60,6 +62,12 @@ export function SidebarContent({
                 >
                   <Icon className="size-[1.15rem]" aria-hidden />
                   {label}
+                  {href === "/notificacoes" && unread > 0 ? (
+                    <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-signal px-1.5 text-xs font-bold text-white tabular-nums">
+                      {unread > 99 ? "99+" : unread}
+                      <span className="sr-only"> não lidos</span>
+                    </span>
+                  ) : null}
                 </Link>
               </li>
             );

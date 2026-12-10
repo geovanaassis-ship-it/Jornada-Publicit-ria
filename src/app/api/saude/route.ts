@@ -6,6 +6,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 const TABLES = [
   "profiles", "activity_log", "missions", "mission_collaborators", "mission_comments", "member_workload",
   "subjects", "deliverables", "guidance_sessions", "guidance_items", "library_links",
+  "notifications",
 ];
 
 export async function GET() {

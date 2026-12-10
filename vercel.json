@@ -1,4 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["gru1"]
+  "regions": ["gru1"],
+  "schedules": {
+    "lembretes-diarios": {
+      "schedule": "0 8 * * *",
+      "timezone": "America/Sao_Paulo",
+      "path": "/api/tarefas/lembretes",
+      "requestMethod": "GET"
+    }
+  }
 }

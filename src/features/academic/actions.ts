@@ -1,5 +1,6 @@
 "use server";
 
+import { scheduleEmailDelivery } from "@/features/notifications/delivery";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -30,6 +31,7 @@ async function insertRow(table: Table, values: Record<string, unknown>, okMessag
   const { data, error } = await supabase.from(table).insert(values).select("id").single();
   if (error || !data) return { ok: false, message: friendlyDbError(error) };
   refreshAll();
+  scheduleEmailDelivery();
   return { ok: true, message: okMessage, data: { id: data.id } };
 }
 
@@ -143,6 +145,7 @@ export async function itemToMission(itemId: string): Promise<ActionState<{ missi
   revalidatePath(`/orientacoes/${item.session_id}`);
   revalidatePath("/missoes");
   revalidatePath("/inicio");
+  scheduleEmailDelivery();
   return { ok: true, data: { missionId: mission.id }, message: "Missão criada a partir da orientação." };
 }
 

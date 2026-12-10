@@ -15,6 +15,7 @@ export const missingMigrations = cache(async (): Promise<string[]> => {
   const checks: [string, string][] = [
     ["missions", "20261210000002_missions.sql"],
     ["subjects", "20261210000003_academic.sql"],
+    ["notifications", "20261210000004_notifications.sql"],
   ];
   const missing: string[] = [];
   for (const [table, file] of checks) {

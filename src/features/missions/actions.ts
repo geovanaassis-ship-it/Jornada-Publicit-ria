@@ -1,5 +1,6 @@
 "use server";
 
+import { scheduleEmailDelivery } from "@/features/notifications/delivery";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -67,6 +68,7 @@ export async function createMission(_prev: ActionState<{ id: string }>, formData
 
   const collabError = await syncCollaborators(supabase, data.id, collaborator_ids, input.owner_id);
   refresh(data.id);
+  scheduleEmailDelivery();
   if (collabError) return { ok: true, data: { id: data.id }, message: "Missão criada, mas os colaboradores não foram salvos." };
   return { ok: true, data: { id: data.id }, message: "Missão criada." };
 }
@@ -84,6 +86,7 @@ export async function updateMission(id: string, _prev: ActionState, formData: Fo
   const collabError = await syncCollaborators(supabase, id, collaborator_ids, input.owner_id);
   refresh(id);
   if (collabError) return { ok: false, message: "A missão foi salva, mas os colaboradores não." };
+  scheduleEmailDelivery();
   return { ok: true, message: "Missão salva." };
 }
 
@@ -124,5 +127,6 @@ export async function addComment(missionId: string, _prev: ActionState, formData
   const { error } = await supabase.from("mission_comments").insert({ mission_id: missionId, body: parsed.data.body });
   if (error) return { ok: false, message: friendlyDbError(error, "Não foi possível comentar.") };
   revalidatePath(`/missoes/${missionId}`);
+  scheduleEmailDelivery();
   return { ok: true, message: "Comentário publicado." };
 }

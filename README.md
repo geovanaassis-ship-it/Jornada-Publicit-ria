@@ -12,8 +12,8 @@ Plataforma de gestão do TCC de Publicidade e Propaganda da equipe (cliente: Bal
 |---|---|---|
 | 0–1 | Fundação: login por nickname, contas, gestores de contas, perfis, avatares, barra lateral, histórico imutável, RLS | **Pronta** e no ar |
 | 2 | Missões, Kanban, comentários, colaboradores, histórico, carga de trabalho, página de cada integrante, painel inicial | **Pronta** e no ar |
-| 3 | Disciplinas, entregáveis com peso e nota, orientações → missões, calendário, biblioteca de links | **Pronta** (rodar `20261210000003_academic.sql`) |
-| 4 | Notificações e e-mails pelo Gmail da USCS | — |
+| 3 | Disciplinas, entregáveis com peso e nota, orientações → missões, calendário, biblioteca de links | **Pronta** e no ar |
+| 4 | Avisos no site, e-mails pelo Gmail da USCS e lembretes diários de prazo | **Pronta** (rodar `20261210000004_notifications.sql` e configurar o passo 6) |
 | 5 | Indicadores | — |
 | 6 | Mapa da jornada, XP, moedas, conquistas, loja | — |
 | 7 | Revisão final e publicação | — |
@@ -37,6 +37,7 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 | `20261210000001_foundation.sql` | 0–1: contas e perfis |
 | `20261210000002_missions.sql` | 2: missões e carga de trabalho |
 | `20261210000003_academic.sql` | 3: disciplinas, entregáveis, orientações e biblioteca |
+| `20261210000004_notifications.sql` | 4: avisos e lembretes |
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 
@@ -53,6 +54,22 @@ Abra o site. Sem nenhuma conta cadastrada, ele leva para **Configuração inicia
 ### 5. Cadastrar a equipe
 
 Em **Configurações → Integrantes**, use **Adicionar integrante** para cada pessoa. O sistema mostra uma senha provisória uma única vez; passe para a pessoa, que troca no primeiro acesso. Para escolher o segundo gestor, use **Tornar gestor** (máximo de 2).
+
+### 6. Ligar os e-mails e os lembretes
+
+Sem este passo, os avisos aparecem só no site. Nenhum e-mail é dado como enviado sem ter saído de verdade.
+
+1. **Senha de app do Gmail.** Entre na conta Google que vai enviar os avisos e abra **Gerenciar sua Conta do Google → Segurança**. A verificação em duas etapas precisa estar ligada. Busque **Senhas de app**, crie uma com o nome "Jornada" e copie a senha de 16 letras. Se a opção não aparecer, a conta da faculdade pode ter bloqueado senhas de app; nesse caso, fale com a TI da USCS ou use outra conta Gmail.
+2. Na Vercel, em **Settings → Environment Variables**, crie (marque **Sensitive**, ambiente **Production**):
+   - `GMAIL_USER`: o endereço que envia.
+   - `GMAIL_APP_PASSWORD`: a senha de app (com ou sem espaços).
+   - `CRON_SECRET`: um texto longo e aleatório, com pelo menos 16 caracteres (use um gerador de senhas). É a chave que só o agendamento da Vercel conhece.
+3. **Deployments → Redeploy** para valerem.
+4. No site, em **Configurações → Avisos por e-mail**, clique em **Enviar e-mail de teste para mim**.
+
+Os lembretes rodam todo dia às 8h (horário de Brasília), pelo agendamento em `vercel.json` (`lembretes-diarios`): missões que vencem amanhã, missões que venceram ontem, entregas em 3 dias ou amanhã e orientações do dia seguinte. Para rodar na hora, use **Schedules → Run Schedule** no painel da Vercel.
+
+Cada integrante pode desligar os e-mails em Configurações; os avisos no site continuam.
 
 ## Desenvolvimento
 

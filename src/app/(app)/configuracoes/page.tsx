@@ -6,6 +6,9 @@ import { ProfileForm } from "@/features/profile/components/profile-form";
 import { AvatarEditor } from "@/features/profile/components/avatar-editor";
 import { ChangePasswordForm } from "@/components/forms/change-password-form";
 import { MembersManager } from "@/features/accounts/components/members-manager";
+import { getEmailPreference } from "@/features/notifications/queries";
+import { emailSender, isEmailConfigured } from "@/features/notifications/email";
+import { EmailPreferenceToggle, TestEmailButton } from "@/features/notifications/components/notification-controls";
 
 export const metadata: Metadata = { title: "Configurações" };
 
@@ -23,6 +26,8 @@ export default async function SettingsPage() {
   const me = await requireMember();
   const members = me.can_manage_accounts ? await listMembers({ includeInactive: true }) : [];
   const managers = me.can_manage_accounts ? [] : (await listMembers()).filter((m) => m.can_manage_accounts);
+  const emailPref = await getEmailPreference(me.id);
+  const emailReady = isEmailConfigured();
 
   return (
     <>
@@ -34,6 +39,30 @@ export default async function SettingsPage() {
 
         <Section id="avatar" title="Meu avatar" description="Monte o seu explorador. Ele aparece na barra lateral e no seu perfil.">
           <AvatarEditor initial={me.avatar} />
+        </Section>
+
+        <Section id="avisos" title="Avisos por e-mail">
+          <div className="grid gap-5">
+            <EmailPreferenceToggle initial={emailPref} />
+            {me.can_manage_accounts ? (
+              <div className="rounded-chip border border-line bg-paper p-4">
+                <p className="font-bold">Envio de e-mails do site</p>
+                {emailReady ? (
+                  <p className="mt-1 text-sm text-ink-soft">
+                    Configurado. Os avisos saem de <strong className="text-ink">{emailSender()}</strong>. Faça um teste para confirmar que o Gmail aceitou a senha de app.
+                  </p>
+                ) : (
+                  <p className="mt-1 text-sm text-ink-soft">
+                    <strong className="text-signal">Ainda não configurado.</strong> Os avisos aparecem só no site até as variáveis
+                    GMAIL_USER e GMAIL_APP_PASSWORD serem criadas na Vercel (veja o README).
+                  </p>
+                )}
+                <div className="mt-3">
+                  <TestEmailButton />
+                </div>
+              </div>
+            ) : null}
+          </div>
         </Section>
 
         <Section id="seguranca" title="Segurança">

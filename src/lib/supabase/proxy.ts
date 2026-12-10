@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabasePublicKey, supabaseUrl } from "@/lib/env";
 
-const PUBLIC_PATHS = ["/login", "/configuracao-inicial", "/painel-de-estilo", "/api/saude"];
+const PUBLIC_PATHS = ["/login", "/configuracao-inicial", "/painel-de-estilo", "/api/saude", "/api/tarefas"];
 
 /**
  * Renova a sessão do Supabase a cada requisição e faz o redirecionamento

@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Dialog as D } from "radix-ui";
-import { Menu, X } from "lucide-react";
+import { Bell, Menu, X } from "lucide-react";
 import { CompassMark } from "@/components/art/compass-mark";
 import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
 import { SidebarContent, type CrewMember } from "./sidebar-content";
 
-export function MobileHeader({ me, crew }: { me: CrewMember; crew: CrewMember[] }) {
+export function MobileHeader({ me, crew, unread = 0 }: { me: CrewMember; crew: CrewMember[]; unread?: number }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -26,24 +26,37 @@ export function MobileHeader({ me, crew }: { me: CrewMember; crew: CrewMember[] 
               <D.Close className="absolute top-4 right-3 grid size-10 place-items-center rounded-chip hover:bg-paper-deep" aria-label="Fechar menu">
                 <X className="size-5" />
               </D.Close>
-              <SidebarContent me={me} crew={crew} onNavigate={() => setOpen(false)} />
+              <SidebarContent me={me} crew={crew} unread={unread} onNavigate={() => setOpen(false)} />
             </D.Content>
           </D.Portal>
         </D.Root>
 
-        <Link href="/inicio" className="flex items-center gap-2">
+        <Link href="/inicio" className="flex min-w-0 items-center gap-2">
           <CompassMark size={28} />
-          <span className="font-display font-bold">Uma Jornada Publicitária</span>
+          <span className="hidden truncate font-display font-bold sm:inline">Uma Jornada Publicitária</span>
         </Link>
 
         {/* faixa com a tripulação, sempre à mão no celular */}
-        <div className="ml-auto flex -space-x-2 pr-1">
+        <div className="ml-auto flex -space-x-2">
           {crew.slice(0, 6).map((m) => (
             <Link key={m.id} href={`/equipe/${m.nickname}`} aria-label={`Perfil de ${m.full_name}`} className="rounded-full ring-2 ring-paper">
               <ExplorerAvatar appearance={m.avatar} size={28} title="" />
             </Link>
           ))}
         </div>
+
+        <Link
+          href="/notificacoes"
+          className="relative grid size-11 shrink-0 place-items-center rounded-chip hover:bg-paper-deep"
+          aria-label={unread ? `Avisos: ${unread} não lidos` : "Avisos"}
+        >
+          <Bell className="size-5" aria-hidden />
+          {unread > 0 ? (
+            <span className="absolute top-1.5 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-signal px-1 text-[0.65rem] font-bold text-white tabular-nums">
+              {unread > 9 ? "9+" : unread}
+            </span>
+          ) : null}
+        </Link>
       </div>
     </header>
   );

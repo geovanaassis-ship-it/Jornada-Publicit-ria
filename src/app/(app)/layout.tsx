@@ -3,6 +3,7 @@ import { listMembers } from "@/features/profile/queries";
 import { SidebarContent, type CrewMember } from "@/components/layout/sidebar-content";
 import { MobileHeader } from "@/components/layout/mobile-header";
 import { missingMigrations } from "@/lib/schema-check";
+import { countUnread } from "@/features/notifications/queries";
 
 function toCrew(p: { id: string; nickname: string; full_name: string; avatar: CrewMember["avatar"] }): CrewMember {
   return { id: p.id, nickname: p.nickname, full_name: p.full_name, avatar: p.avatar };
@@ -10,15 +11,15 @@ function toCrew(p: { id: string; nickname: string; full_name: string; avatar: Cr
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const me = await requireMember();
-  const [members, missing] = await Promise.all([listMembers(), missingMigrations()]);
+  const [members, missing, unread] = await Promise.all([listMembers(), missingMigrations(), countUnread()]);
   const crew = members.map(toCrew);
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-dvh overflow-y-auto border-r border-line bg-paper lg:block">
-        <SidebarContent me={toCrew(me)} crew={crew} />
+        <SidebarContent me={toCrew(me)} crew={crew} unread={unread} />
       </aside>
-      <MobileHeader me={toCrew(me)} crew={crew} />
+      <MobileHeader me={toCrew(me)} crew={crew} unread={unread} />
       <main id="conteudo" className="chart-grid min-h-dvh">
         <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
           {missing.length ? (
