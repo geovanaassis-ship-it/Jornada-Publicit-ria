@@ -16,7 +16,8 @@ export async function GET() {
   const tables: Record<string, boolean> = {};
   await Promise.all(
     TABLES.map(async (t) => {
-      const { error } = await admin.from(t).select("*", { head: true, count: "exact" }).limit(1);
+      // Sem "head": numa requisição HEAD o erro de tabela inexistente não vem.
+      const { error } = await admin.from(t).select("*").limit(0);
       tables[t] = !error;
     }),
   );
