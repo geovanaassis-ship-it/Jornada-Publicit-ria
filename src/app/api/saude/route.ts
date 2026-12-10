@@ -1,0 +1,22 @@
+import { createAdminClient } from "@/lib/supabase/admin";
+import { isSupabaseConfigured } from "@/lib/env";
+
+// Verificação pública do banco: diz só se cada tabela existe (sim/não).
+// Não devolve nenhum dado, nome ou contagem.
+const TABLES = ["profiles", "activity_log", "missions", "mission_collaborators", "mission_comments", "member_workload"];
+
+export async function GET() {
+  if (!isSupabaseConfigured()) {
+    return Response.json({ ok: false, supabase: false }, { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
+  const admin = createAdminClient();
+  const tables: Record<string, boolean> = {};
+  await Promise.all(
+    TABLES.map(async (t) => {
+      const { error } = await admin.from(t).select("*", { head: true, count: "exact" }).limit(1);
+      tables[t] = !error;
+    }),
+  );
+  const ok = Object.values(tables).every(Boolean);
+  return Response.json({ ok, supabase: true, tables }, { status: ok ? 200 : 503, headers: { "Cache-Control": "no-store" } });
+}
