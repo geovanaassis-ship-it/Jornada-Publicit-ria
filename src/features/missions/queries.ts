@@ -23,7 +23,10 @@ export const listBoardMissions = cache(async (): Promise<Mission[]> => {
     .is("archived_at", null)
     .or(`status.neq.concluida,completed_at.gte."${since}"`)
     .order("position");
-  if (error) throw new Error("Não foi possível carregar as missões.");
+  if (error) {
+    console.error("[missions] listBoardMissions:", error.code, error.message);
+    throw new Error("Não foi possível carregar as missões.");
+  }
   return (data as unknown as Row[]).map(toMission);
 });
 
@@ -94,6 +97,9 @@ export const listWorkload = cache(async (): Promise<Workload[]> => {
   const { data, error } = await supabase
     .from("member_workload")
     .select("profile_id, weekly_capacity, open_effort, open_missions, overdue_missions");
-  if (error) throw new Error("Não foi possível calcular a carga da equipe.");
+  if (error) {
+    console.error("[missions] listWorkload:", error.code, error.message);
+    throw new Error("Não foi possível calcular a carga da equipe.");
+  }
   return data ?? [];
 });

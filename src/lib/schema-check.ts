@@ -1,0 +1,23 @@
+import "server-only";
+import { cache } from "react";
+import { createClient } from "@/lib/supabase/server";
+
+// Códigos do PostgREST/Postgres para "tabela ou view não existe".
+const MISSING = new Set(["PGRST205", "42P01", "PGRST202"]);
+
+/**
+ * Confere se as tabelas de cada fase existem no banco. Assim, se uma migration
+ * nova ainda não foi rodada no Supabase, o site explica o que falta em vez de
+ * mostrar um erro genérico.
+ */
+export const missingMigrations = cache(async (): Promise<string[]> => {
+  const supabase = await createClient();
+  const checks: [string, string][] = [["missions", "20261210000002_missions.sql"]];
+  const missing: string[] = [];
+  for (const [table, file] of checks) {
+    const { error } = await supabase.from(table).select("id", { head: true, count: "exact" }).limit(1);
+    if (error && MISSING.has(error.code ?? "")) missing.push(file);
+    else if (error) console.error(`[schema-check] ${table}:`, error.code, error.message);
+  }
+  return missing;
+});
