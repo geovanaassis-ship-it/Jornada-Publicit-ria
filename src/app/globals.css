@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Paleta "carta náutica": papel verde-mar, tinta azul, boia amarela. */
+@theme {
+  --color-paper: #eaf2f0;
+  --color-paper-deep: #d9e8e4;
+  --color-surface: #ffffff;
+  --color-ink: #17324d;
+  --color-ink-soft: #4a627a;
+  --color-ink-faint: #8a9bab;
+  --color-line: #c6d6d3;
+  --color-ocean: #2e6f8e;
+  --color-ocean-deep: #245a74;
+  --color-ocean-tint: #d4e6ee;
+  --color-island: #5e8f5b;
+  --color-island-tint: #dcebd9;
+  --color-buoy: #f2b33d;
+  --color-buoy-tint: #fcefd2;
+  --color-signal: #c8553d;
+  --color-signal-tint: #f6ddd6;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-chip: 0.5rem;
+  --radius-panel: 1rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-buoy);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Linhas de latitude discretas, como numa carta náutica. */
+.chart-grid {
+  background-image:
+    linear-gradient(to right, rgb(23 50 77 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(23 50 77 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
