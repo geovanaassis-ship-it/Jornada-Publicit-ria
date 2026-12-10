@@ -22,7 +22,7 @@ Plataforma de gestão do TCC de Publicidade e Propaganda da equipe (cliente: Bal
 
 ### 1. Criar o Supabase pela Vercel
 
-1. No painel da Vercel, abra o projeto **jornada-publicitaria** → aba **Storage** → **Create Database** → **Supabase** (plano Free) → conecte ao projeto.
+1. No painel da Vercel, abra o projeto **jornada-publicitaria** → aba **Storage** → **Create Database** → **Supabase** (plano Free, região **South America (São Paulo)**, a mesma das funções da Vercel) → conecte ao projeto.
 2. A integração cria as variáveis `NEXT_PUBLIC_SUPABASE_URL`, a chave pública e `SUPABASE_SERVICE_ROLE_KEY` automaticamente.
 3. No painel do Supabase (botão **Open in Supabase**), vá em **Authentication → Sign In / Providers → Email** e **desligue "Allow new users to sign up"**. As contas são criadas só pelos gestores.
 
