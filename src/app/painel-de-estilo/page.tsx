@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ChartScene } from "@/components/art/chart-scene";
+import { JourneyMap } from "@/components/art/journey-map";
 import { CompassMark } from "@/components/art/compass-mark";
 import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
 import { HAIR_STYLES, type AvatarAppearance } from "@/components/avatar/appearance";
@@ -39,18 +39,19 @@ export default function StyleBoardPage() {
 
         <section className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="overflow-hidden rounded-panel border-[3px] border-ink">
-            <div className="aspect-[8/9]"><ChartScene /></div>
+            <div className="aspect-[3/5] bg-[#2A7E97]"><JourneyMap /></div>
           </div>
           <div className="grid content-start gap-4">
-            <h2 className="text-2xl font-bold">Uma carta náutica, não um jogo</h2>
+            <h2 className="text-2xl font-bold">Sete ilhas, uma trilha</h2>
             <p className="text-ink-soft">
-              A jornada é desenhada como uma carta de navegação: ilhas com contorno de tinta, rota
-              pontilhada e uma rosa dos ventos. O traço é sempre o mesmo azul-tinta, em linhas
-              grossas, para as ilustrações ficarem legíveis até no celular.
+              A jornada sobe do Ponto de Partida, com o barco no píer, até a Formatura no alto do
+              mapa. Cada ilha tem um cenário próprio: floresta e luneta na Descoberta, o farol nas
+              Ideias, o ateliê na Criação, o mirante na Revisão e bandeirinhas na Reta Final.
             </p>
             <p className="text-ink-soft">
-              A ilha da Formatura é a única com areia dourada, capelo e brilho: o destino se destaca
-              sem precisar de efeitos.
+              As ilhas são vistas de cima com o penhasco aparecendo (2,5D). A Formatura é a única
+              dourada, com pódio, capelo, diploma e confete. O avanço no mapa vem das entregas
+              reais da equipe, não de pontos.
             </p>
             <p className="text-ink-soft">
               Movimento: um único momento, a rota sendo traçada ao abrir a tela. O resto da interface
@@ -97,7 +98,7 @@ export default function StyleBoardPage() {
           <ul className="mt-5 grid grid-cols-3 gap-4 sm:grid-cols-6">
             {SAMPLES.map((a, i) => (
               <li key={i} className="grid justify-items-center gap-2">
-                <ExplorerAvatar appearance={a} size={104} title={`Exemplo de avatar ${i + 1}`} />
+                <ExplorerAvatar variant="full" appearance={a} size={150} title={`Exemplo de avatar ${i + 1}`} />
               </li>
             ))}
           </ul>

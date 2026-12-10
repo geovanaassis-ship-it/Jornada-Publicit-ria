@@ -22,7 +22,9 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
   return (
     <>
       <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-        <ExplorerAvatar appearance={member.avatar} size={128} title={`Avatar de ${member.full_name}`} />
+        <div className="grid h-44 w-36 shrink-0 place-items-end justify-center overflow-hidden rounded-panel border-2 border-ink bg-[linear-gradient(#bfe6ee,#e7f6ef)] pb-1">
+          <ExplorerAvatar variant="full" appearance={member.avatar} size={160} title={`Avatar de ${member.full_name}`} />
+        </div>
         <div className="min-w-0 flex-1">
           <h1 className="text-3xl font-extrabold sm:text-4xl">{member.full_name}</h1>
           <p className="mt-1 text-ink-soft">
