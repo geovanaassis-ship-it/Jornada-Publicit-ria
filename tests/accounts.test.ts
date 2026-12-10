@@ -40,7 +40,11 @@ describe("aparência do avatar", () => {
   });
   it("mantém valores válidos", () => {
     expect(normalizeAppearance({ skin: 3, hairStyle: "coque", hairColor: 0, outfit: 5 }))
-      .toEqual({ skin: 3, hairStyle: "coque", hairColor: 0, outfit: 5 });
+      .toEqual({ skin: 3, hairStyle: "coque", hairColor: 0, outfit: 5, hat: null, glasses: null, back: null });
+  });
+  it("aceita item da loja só no lugar certo", () => {
+    const a = normalizeAppearance({ skin: 0, hairStyle: "coque", hairColor: 0, outfit: 0, hat: "capelo", glasses: "mochila", back: "inventado" });
+    expect([a.hat, a.glasses, a.back]).toEqual(["capelo", null, null]);
   });
 });
 

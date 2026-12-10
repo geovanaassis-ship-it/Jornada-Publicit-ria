@@ -1,5 +1,7 @@
 // Aparência base do avatar explorador. Guardada em profiles.avatar (jsonb).
-// Itens da loja (chapéus, mochilas...) entram na Fase 6 como camadas extras.
+// Itens da loja (chapéu, óculos, costas) ficam em hat/glasses/back.
+
+import { validItemFor, type ShopItemId } from "./items";
 
 export const SKIN_TONES = ["#F6D7C3", "#EBBE9B", "#CC9470", "#9C6644", "#6B4430"] as const;
 export const HAIR_COLORS = ["#2B1D16", "#5A3825", "#A0522D", "#D9A441", "#C9C2BA", "#2E6F8E"] as const;
@@ -22,6 +24,9 @@ export type AvatarAppearance = {
   hairStyle: HairStyle;
   hairColor: number;
   outfit: number;
+  hat: ShopItemId | null;
+  glasses: ShopItemId | null;
+  back: ShopItemId | null;
 };
 
 export const DEFAULT_APPEARANCE: AvatarAppearance = {
@@ -29,6 +34,9 @@ export const DEFAULT_APPEARANCE: AvatarAppearance = {
   hairStyle: "curto",
   hairColor: 1,
   outfit: 0,
+  hat: null,
+  glasses: null,
+  back: null,
 };
 
 function index(value: unknown, length: number, fallback: number): number {
@@ -47,5 +55,8 @@ export function normalizeAppearance(raw: unknown): AvatarAppearance {
       : DEFAULT_APPEARANCE.hairStyle,
     hairColor: index(obj.hairColor, HAIR_COLORS.length, DEFAULT_APPEARANCE.hairColor),
     outfit: index(obj.outfit, OUTFIT_COLORS.length, DEFAULT_APPEARANCE.outfit),
+    hat: validItemFor("hat", obj.hat),
+    glasses: validItemFor("glasses", obj.glasses),
+    back: validItemFor("back", obj.back),
   };
 }

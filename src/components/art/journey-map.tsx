@@ -160,19 +160,43 @@ function GraduationStage({ x, y }: { x: number; y: number }) {
   );
 }
 
-function Sign({ x, y, side, number, name, highlight }: { x: number; y: number; side: "left" | "right"; number: number; name: string; highlight?: boolean }) {
+type NodeState = "conquistada" | "atual" | "a-caminho";
+
+function Sign({ x, y, side, number, name, highlight, state }: { x: number; y: number; side: "left" | "right"; number: number; name: string; highlight?: boolean; state?: NodeState }) {
   const width = name.length * 6.1 + 22;
+  const done = state === "conquistada";
+  const ahead = state === "a-caminho";
   const sx = side === "right" ? x + 20 : x - 20 - width;
   return (
     <g>
-      <rect x={sx} y={y - 11} width={width} height="22" rx="7" fill={highlight ? ART.gold : "#FFFDF7"} opacity="0.96" />
+      <rect x={sx} y={y - 11} width={width} height="22" rx="7" fill={highlight ? ART.gold : "#FFFDF7"} opacity={ahead ? 0.78 : 0.96} />
       <text x={sx + 11} y={y + 4} fontSize="11.5" fontWeight="700" fill={ART.ink} fontFamily="var(--font-bricolage), sans-serif">
         {name}
       </text>
-      <circle cx={x} cy={y} r="14" fill="#fff" stroke={highlight ? ART.gold : ART.ink} strokeWidth="3" />
-      <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fontWeight="800" fill={ART.ink} fontFamily="var(--font-bricolage), sans-serif">
-        {number}
-      </text>
+      <circle cx={x} cy={y} r="14" fill={done ? ART.forest : "#fff"} stroke={done ? "#fff" : highlight ? ART.gold : ART.ink} strokeWidth="3" />
+      {done ? (
+        <path d={`M${x - 6} ${y} l4 4.5 l8 -9`} fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <text x={x} y={y + 4.5} textAnchor="middle" fontSize="13" fontWeight="800" fill={ART.ink} fontFamily="var(--font-bricolage), sans-serif">
+          {number}
+        </text>
+      )}
+    </g>
+  );
+}
+
+/** Bandeira da equipe fincada na região atual. */
+function TeamMarker({ x, y }: { x: number; y: number }) {
+  return (
+    <g aria-hidden>
+      <circle cx={x} cy={y} r="22" fill="none" stroke={ART.gold} strokeWidth="3" className="team-pulse" />
+      <path d={`M${x} ${y - 14} L${x} ${y - 52}`} stroke={ART.ink} strokeWidth="3" strokeLinecap="round" />
+      <path d={`M${x} ${y - 52} L${x + 26} ${y - 44} L${x} ${y - 35} Z`} fill={ART.coral} stroke={ART.ink} strokeWidth="2" strokeLinejoin="round" />
+      <style>{`
+        .team-pulse { transform-origin: ${x}px ${y}px; animation: team-pulse 2.4s ease-out infinite; }
+        @keyframes team-pulse { 0% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.5); } }
+        @media (prefers-reduced-motion: reduce) { .team-pulse { animation: none; opacity: .8; } }
+      `}</style>
     </g>
   );
 }
@@ -188,15 +212,21 @@ export function JourneyMap({
   align = "xMidYMid",
   labels = true,
   animateRoute = true,
+  progress,
 }: {
   className?: string;
   fit?: "meet" | "slice";
   align?: "xMidYMid" | "xMidYMin" | "xMidYMax";
   labels?: boolean;
   animateRoute?: boolean;
+  /** Estado de cada região (1 a 7) e onde a equipe está: liga o modo de progresso. */
+  progress?: { states: NodeState[]; current: number };
 }) {
   const id = useId().replace(/:/g, "");
   const route = smoothPath(NODES);
+  // Trecho já percorrido: os primeiros segmentos da mesma curva.
+  const walked = progress && progress.current > 1 ? route.split(" C").slice(0, progress.current).join(" C") : null;
+  const marker = progress ? NODES[progress.current - 1] : null;
 
   return (
     <svg
@@ -204,7 +234,11 @@ export function JourneyMap({
       preserveAspectRatio={`${align} ${fit}`}
       className={cn("block h-full w-full", className)}
       role="img"
-      aria-label="Mapa da jornada: sete ilhas ligadas por uma trilha, do Ponto de Partida até a Formatura"
+      aria-label={
+        progress
+          ? `Mapa da jornada: a equipe está em ${REGIONS[progress.current - 1].name}, região ${progress.current} de 7`
+          : "Mapa da jornada: sete ilhas ligadas por uma trilha, do Ponto de Partida até a Formatura"
+      }
     >
       <defs>
         <linearGradient id={`sea-${id}`} x1="0" y1="0" x2="0" y2="1">
@@ -295,14 +329,17 @@ export function JourneyMap({
       {/* trilha */}
       <g mask={`url(#reveal-${id})`}>
         <path d={route} fill="none" stroke={ART.sand} strokeWidth="9" strokeLinecap="round" opacity="0.8" />
-        <path d={route} fill="none" stroke="#fff" strokeWidth="3.5" strokeDasharray="7 9" strokeLinecap="round" />
+        <path d={route} fill="none" stroke="#fff" strokeWidth="3.5" strokeDasharray="7 9" strokeLinecap="round" opacity={progress ? 0.55 : 1} />
+        {walked ? <path d={walked} fill="none" stroke={ART.gold} strokeWidth="5" strokeLinecap="round" /> : null}
       </g>
 
       {NODES.map(([x, y], i) =>
         labels ? (
-          <Sign key={i} x={x} y={y} side={LABEL_SIDE[i]} number={i + 1} name={REGIONS[i].name} highlight={i === 6} />
+          <Sign key={i} x={x} y={y} side={LABEL_SIDE[i]} number={i + 1} name={REGIONS[i].name} highlight={i === 6} state={progress?.states[i]} />
         ) : null,
       )}
+
+      {marker ? <TeamMarker x={marker[0]} y={marker[1]} /> : null}
     </svg>
   );
 }

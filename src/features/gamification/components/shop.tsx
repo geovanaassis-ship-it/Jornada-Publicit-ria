@@ -1,0 +1,117 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { toast } from "sonner";
+import { Coins, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
+import type { AvatarAppearance } from "@/components/avatar/appearance";
+import { ITEM_SLOTS, SHOP_ITEMS, SLOT_LABELS, type ShopItemId } from "@/components/avatar/items";
+import { cn } from "@/lib/utils";
+import type { ActionState } from "@/lib/types";
+import { buyItem, equipItem } from "../actions";
+
+function form(entries: Record<string, string>) {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries(entries)) fd.set(k, v);
+  return fd;
+}
+
+export function Shop({ avatar, coins, owned }: { avatar: AvatarAppearance; coins: number; owned: ShopItemId[] }) {
+  const [preview, setPreview] = useState<ShopItemId | null>(null);
+  const [pending, start] = useTransition();
+  const ownedSet = new Set(owned);
+  const previewItem = SHOP_ITEMS.find((i) => i.id === preview) ?? null;
+  const shown: AvatarAppearance = previewItem ? { ...avatar, [previewItem.slot]: previewItem.id } : avatar;
+
+  const run = (fn: () => Promise<ActionState>) =>
+    start(async () => {
+      try {
+        const r = await fn();
+        if (r.ok) {
+          toast.success(r.message ?? "Pronto.");
+          setPreview(null);
+        } else toast.error(r.message ?? "Não foi possível concluir.");
+      } catch {
+        toast.error("Não foi possível concluir. Recarregue a página e tente de novo.");
+      }
+    });
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <aside className="lg:sticky lg:top-6 lg:self-start">
+        <div className="rounded-panel border border-line bg-surface p-5 text-center">
+          <div className="mx-auto w-fit rounded-panel bg-ocean-tint p-3">
+            <ExplorerAvatar appearance={shown} size={168} variant="full" title="Seu avatar" />
+          </div>
+          <p className="mt-3 text-sm text-ink-soft" aria-live="polite">
+            {previewItem ? `Provando: ${previewItem.name}` : "Toque em um item para provar"}
+          </p>
+          <p className="mt-3 flex items-center justify-center gap-2 font-display text-2xl font-extrabold tabular-nums">
+            <Coins aria-hidden className="size-6 text-buoy" /> {coins}
+          </p>
+          <p className="text-xs text-ink-soft">moedas para gastar</p>
+        </div>
+      </aside>
+
+      <div className="space-y-6">
+        {ITEM_SLOTS.map((slot) => (
+          <section key={slot} aria-labelledby={`slot-${slot}`}>
+            <h2 id={`slot-${slot}`} className="text-lg font-bold">{SLOT_LABELS[slot]}</h2>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              {SHOP_ITEMS.filter((i) => i.slot === slot).map((item) => {
+                const has = ownedSet.has(item.id);
+                const wearing = avatar[slot] === item.id;
+                const affordable = coins >= item.price;
+                return (
+                  <li
+                    key={item.id}
+                    className={cn(
+                      "flex items-center gap-3 rounded-panel border bg-surface p-3",
+                      preview === item.id ? "border-ocean ring-2 ring-ocean-tint" : "border-line",
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setPreview(preview === item.id ? null : item.id)}
+                      aria-pressed={preview === item.id}
+                      aria-label={`Provar ${item.name}`}
+                      className="shrink-0 rounded-chip bg-paper p-1"
+                    >
+                      <ExplorerAvatar appearance={{ ...avatar, [slot]: item.id }} size={56} />
+                    </button>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold leading-tight">{item.name}</p>
+                      <p className="text-sm text-ink-soft">
+                        {has ? (wearing ? "Usando agora" : "Já é seu") : `${item.price} moedas`}
+                      </p>
+                    </div>
+                    {has ? (
+                      <Button
+                        size="sm"
+                        variant={wearing ? "secondary" : "primary"}
+                        disabled={pending}
+                        onClick={() => run(() => equipItem({ ok: false }, form({ slot, item: wearing ? "" : item.id })))}
+                      >
+                        {wearing ? "Tirar" : (<><Check aria-hidden /> Usar</>)}
+                      </Button>
+                    ) : (
+                      <Button
+                        size="sm"
+                        disabled={pending || !affordable}
+                        title={affordable ? undefined : `Faltam ${item.price - coins} moedas`}
+                        onClick={() => run(() => buyItem({ ok: false }, form({ item: item.id })))}
+                      >
+                        Comprar
+                      </Button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

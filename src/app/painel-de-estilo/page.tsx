@@ -23,6 +23,9 @@ const SAMPLES: AvatarAppearance[] = HAIR_STYLES.map((hairStyle, i) => ({
   skin: [0, 2, 4, 1, 3, 2][i],
   hairColor: [3, 0, 1, 5, 4, 2][i],
   outfit: [0, 1, 2, 3, 4, 5][i],
+  hat: null,
+  glasses: null,
+  back: null,
 }));
 
 export default function StyleBoardPage() {

@@ -1,12 +1,12 @@
-import { Bell, BookOpen, ChartColumn, CalendarDays, Compass, GraduationCap, KanbanSquare, Library, Settings, Users, type LucideIcon } from "lucide-react";
+import { Bell, Map as MapIcon, Store, BookOpen, ChartColumn, CalendarDays, Compass, GraduationCap, KanbanSquare, Library, Settings, Users, type LucideIcon } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon };
 
-// As outras áreas (Jornada, Calendário...) entram aqui conforme
-// cada fase fica pronta. Nenhum link leva a uma página que ainda não existe.
 export const NAV_ITEMS: NavItem[] = [
   { href: "/inicio", label: "Início", icon: Compass },
   { href: "/missoes", label: "Missões", icon: KanbanSquare },
+  { href: "/jornada", label: "Jornada", icon: MapIcon },
+  { href: "/loja", label: "Loja", icon: Store },
   { href: "/notificacoes", label: "Avisos", icon: Bell },
   { href: "/calendario", label: "Calendário", icon: CalendarDays },
   { href: "/indicadores", label: "Indicadores", icon: ChartColumn },

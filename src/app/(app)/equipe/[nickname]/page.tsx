@@ -9,6 +9,10 @@ import { formatDate } from "@/lib/dates";
 import { listMemberMissions, listWorkload } from "@/features/missions/queries";
 import { WorkloadBar } from "@/features/missions/components/workload-bar";
 import { MissionList, byDueDate } from "@/features/missions/components/mission-list";
+import { listDeliverables } from "@/features/academic/queries";
+import { journeyProgress } from "@/features/journey/progress";
+import { achievementsFor, levelFor } from "@/features/gamification/model";
+import { listBalances, listMemberStats } from "@/features/gamification/queries";
 
 export async function generateMetadata({ params }: PageProps<"/equipe/[nickname]">): Promise<Metadata> {
   const { nickname } = await params;
@@ -21,7 +25,19 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
   const member = await getMemberByNickname(nickname);
   if (!member) notFound();
   const isMe = member.id === me.id;
-  const [{ owned, helping }, workload] = await Promise.all([listMemberMissions(member.id), listWorkload()]);
+  const [{ owned, helping }, workload, balances, stats, deliverables] = await Promise.all([
+    listMemberMissions(member.id),
+    listWorkload(),
+    listBalances(),
+    listMemberStats(),
+    listDeliverables(),
+  ]);
+  const xp = balances.find((b) => b.profile_id === member.id)?.xp ?? 0;
+  const journey = journeyProgress(deliverables);
+  const earned = achievementsFor(stats.get(member.id) ?? { completed: 0, helped: 0, comments: 0, onTime: 0, purchases: 0 }, {
+    regionsConquered: journey.regions.filter((r) => r.state === "conquistada" && r.total > 0).length,
+    finished: journey.finished,
+  }).filter((a) => a.done);
   const load = workload.find((w) => w.profile_id === member.id);
   const first = member.full_name.split(" ")[0];
 
@@ -39,6 +55,14 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
             {!member.is_active ? " · conta desativada" : ""}
           </p>
           <p className="mt-1 text-sm text-ink-soft">Na jornada desde {formatDate(member.created_at)}</p>
+          <p className="mt-2 text-sm">
+            <Link href="/jornada" className="font-bold underline-offset-2 hover:underline">
+              Nível {levelFor(xp).level}
+            </Link>{" "}
+            <span className="text-ink-soft">
+              · {xp} XP{earned.length ? ` · ${earned.map((a) => a.name).join(", ")}` : ""}
+            </span>
+          </p>
         </div>
         {isMe ? (
           <Link href="/configuracoes" className={buttonVariants({ variant: "secondary" })}>

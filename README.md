@@ -15,7 +15,7 @@ Plataforma de gestão do TCC de Publicidade e Propaganda da equipe (cliente: Bal
 | 3 | Disciplinas, entregáveis com peso e nota, orientações → missões, calendário, biblioteca de links | **Pronta** e no ar |
 | 4 | Avisos no site, e-mails pelo Gmail da USCS e lembretes diários de prazo | **Pronta** (configurar o passo 6) |
 | 5 | Indicadores: ritmo semanal, prazos, carga, disciplinas e participação | **Pronta** e no ar (sem SQL novo) |
-| 6 | Mapa da jornada, XP, moedas, conquistas, loja | — |
+| 6 | Mapa da jornada que anda pelas entregas, XP, moedas, níveis, conquistas, loja de itens do avatar | **Pronta** (rodar o SQL 006) |
 | 7 | Revisão final e publicação | — |
 
 ## Como colocar no ar
@@ -39,6 +39,7 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 | `20261210000003_academic.sql` | 3: disciplinas, entregáveis, orientações e biblioteca |
 | `20261210000004_notifications.sql` | 4: avisos e lembretes |
 | `20261210000005_rename_nickname.sql` | Gestores podem alterar o nickname de um integrante |
+| `20261210000006_gamification.sql` | 6: XP, moedas, loja e compras (já calcula os pontos do que a equipe fez antes) |
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 

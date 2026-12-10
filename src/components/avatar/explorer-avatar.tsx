@@ -7,6 +7,7 @@ import {
   type AvatarAppearance,
   type HairStyle,
 } from "./appearance";
+import { BackArt, GlassesArt, HatArt } from "./item-art";
 
 const INK = "#24384A";
 const LINE = 2.4;
@@ -91,6 +92,8 @@ function Head({ appearance }: { appearance: AvatarAppearance }) {
       <g transform={HEAD_TRANSFORM}>
         <HairFront style={appearance.hairStyle} color={hair} />
       </g>
+      <GlassesArt id={appearance.glasses} />
+      <HatArt id={appearance.hat} />
     </g>
   );
 }
@@ -103,6 +106,7 @@ function Body({ appearance, full }: { appearance: AvatarAppearance; full: boolea
   const stroke = { stroke: INK, strokeWidth: LINE, strokeLinejoin: "round" as const };
   return (
     <g>
+      <BackArt id={appearance.back} layer="behind" />
       {full && (
         <g>
           {/* pernas e botas */}
@@ -131,6 +135,7 @@ function Body({ appearance, full }: { appearance: AvatarAppearance; full: boolea
       {/* lenço */}
       <path d="M62 106 Q80 116 98 106 L96 114 Q80 122 64 114 Z" fill={scarf} {...stroke} />
       <path d="M84 116 L90 128 L81 126 Z" fill={scarf} {...stroke} strokeWidth="2" />
+      <BackArt id={appearance.back} layer="front" />
     </g>
   );
 }

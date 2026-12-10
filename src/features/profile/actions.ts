@@ -54,7 +54,9 @@ export async function updateAvatar(_prev: ActionState, formData: FormData): Prom
   if (!parsed.success) return { ok: false, message: "Escolha uma opção válida para cada item." };
 
   const supabase = await createClient();
-  const { error } = await supabase.from("profiles").update({ avatar: parsed.data }).eq("id", me.id);
+  // Mantém os itens da loja que a pessoa já está usando.
+  const avatar = { ...parsed.data, hat: me.avatar.hat, glasses: me.avatar.glasses, back: me.avatar.back };
+  const { error } = await supabase.from("profiles").update({ avatar }).eq("id", me.id);
   if (error) return { ok: false, message: friendlyDbError(error) };
 
   revalidatePath("/", "layout");
