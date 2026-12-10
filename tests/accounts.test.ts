@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { changePasswordSchema, loginSchema, newMemberSchema, setupSchema } from "@/features/accounts/schemas";
+import { changePasswordSchema, loginSchema, newMemberSchema, passwordSchema, setupSchema } from "@/features/accounts/schemas";
 import { generateTempPassword } from "@/features/accounts/temp-password";
 import { DEFAULT_APPEARANCE, normalizeAppearance } from "@/components/avatar/appearance";
 
@@ -41,5 +41,12 @@ describe("aparência do avatar", () => {
   it("mantém valores válidos", () => {
     expect(normalizeAppearance({ skin: 3, hairStyle: "coque", hairColor: 0, outfit: 5 }))
       .toEqual({ skin: 3, hairStyle: "coque", hairColor: 0, outfit: 5 });
+  });
+});
+
+describe("tamanho da senha", () => {
+  it("aceita 6 caracteres e recusa 5", () => {
+    expect(passwordSchema.safeParse("abc123").success).toBe(true);
+    expect(passwordSchema.safeParse("abc12").success).toBe(false);
   });
 });

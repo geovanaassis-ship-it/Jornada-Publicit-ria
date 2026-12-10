@@ -24,7 +24,7 @@ export function ChangePasswordForm({ currentLabel = "Senha atual" }: { currentLa
       <Field label={currentLabel} htmlFor="current" error={e.current}>
         <Input name="current" type="password" autoComplete="current-password" required />
       </Field>
-      <Field label="Nova senha" htmlFor="password" error={e.password} hint="Pelo menos 8 caracteres.">
+      <Field label="Nova senha" htmlFor="password" error={e.password} hint="Pelo menos 6 caracteres.">
         <Input name="password" type="password" autoComplete="new-password" required />
       </Field>
       <Field label="Repita a nova senha" htmlFor="confirm" error={e.confirm}>

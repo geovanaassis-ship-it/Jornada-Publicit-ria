@@ -20,7 +20,7 @@ export const emailSchema = z
 
 export const passwordSchema = z
   .string()
-  .min(8, "A senha precisa ter pelo menos 8 caracteres.")
+  .min(6, "A senha precisa ter pelo menos 6 caracteres.")
   .max(72, "Use no máximo 72 caracteres.");
 
 export const weeklyCapacitySchema = z.coerce

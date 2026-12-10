@@ -24,7 +24,7 @@ export function SetupForm() {
       <Field label="E-mail da faculdade" htmlFor="email" error={e.email} hint="Recebe os avisos de tarefas. Não é usado para entrar.">
         <Input name="email" type="email" autoComplete="email" required />
       </Field>
-      <Field label="Senha" htmlFor="password" error={e.password} hint="Pelo menos 8 caracteres.">
+      <Field label="Senha" htmlFor="password" error={e.password} hint="Pelo menos 6 caracteres.">
         <Input name="password" type="password" autoComplete="new-password" required />
       </Field>
       <Field label="Repita a senha" htmlFor="confirm" error={e.confirm}>
