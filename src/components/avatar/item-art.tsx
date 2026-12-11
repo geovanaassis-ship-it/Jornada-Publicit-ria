@@ -61,6 +61,49 @@ export function HatArt({ id }: { id: ShopItemId | null }) {
           <circle cx="80" cy="30" r="3.4" fill="#F2B33D" stroke={INK} strokeWidth="1.6" />
         </g>
       );
+    case "gorro":
+      return (
+        <g>
+          <path d="M42 58 C40 32 58 22 80 22 C102 22 120 32 118 58 Z" fill="#C8553D" {...stroke} />
+          {[56, 68, 80, 92, 104].map((x) => (
+            <path key={x} d={`M${x} 28 L${x} 56`} stroke="#A8412D" strokeWidth="2" />
+          ))}
+          <rect x="38" y="52" width="84" height="12" rx="6" fill="#F4EDE2" {...stroke} />
+          <circle cx="80" cy="18" r="7" fill="#F4EDE2" {...stroke} />
+        </g>
+      );
+    case "tiara":
+      return (
+        <g>
+          <path d="M44 50 Q80 24 116 50" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+          <path d="M44 50 Q80 24 116 50" fill="none" stroke="#F2B33D" strokeWidth="2.6" strokeLinecap="round" />
+          {([[58, 38, 5], [80, 31, 7], [102, 38, 5]] as const).map(([x, y, r]) => (
+            <path
+              key={x}
+              d={Array.from({ length: 10 }, (_, i) => {
+                const a = (Math.PI / 5) * i - Math.PI / 2;
+                const rr = i % 2 ? r * 0.45 : r;
+                return `${i ? "L" : "M"}${(x + rr * Math.cos(a)).toFixed(1)} ${(y + rr * Math.sin(a)).toFixed(1)}`;
+              }).join(" ") + " Z"}
+              fill="#FFE08A"
+              stroke={INK}
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            />
+          ))}
+        </g>
+      );
+    case "fones":
+      return (
+        <g>
+          <path d="M38 74 C34 36 56 24 80 24 C104 24 126 36 122 74" fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+          <path d="M38 74 C34 36 56 24 80 24 C104 24 126 36 122 74" fill="none" stroke="#2E6F8E" strokeWidth="5" strokeLinecap="round" />
+          <rect x="29" y="64" width="16" height="24" rx="7" fill="#2E6F8E" {...stroke} />
+          <rect x="115" y="64" width="16" height="24" rx="7" fill="#2E6F8E" {...stroke} />
+          <circle cx="37" cy="76" r="3" fill="#F2B33D" />
+          <circle cx="123" cy="76" r="3" fill="#F2B33D" />
+        </g>
+      );
     default:
       return null;
   }
@@ -87,6 +130,18 @@ export function GlassesArt({ id }: { id: ShopItemId | null }) {
           <path d="M56 76 L62 76 M87 76 L93 76" stroke="#fff" strokeOpacity="0.55" strokeWidth="2" />
         </g>
       );
+    case "oculos_coracao": {
+      const heart = (x: number) => `M${x} 89 C${x - 14} 80 ${x - 13} 69 ${x - 6} 69 C${x - 2} 69 ${x} 72 ${x} 74 C${x} 72 ${x + 2} 69 ${x + 6} 69 C${x + 13} 69 ${x + 14} 80 ${x} 89 Z`;
+      return (
+        <g {...stroke}>
+          <path d={heart(65)} fill="#E0607E" />
+          <path d={heart(95)} fill="#E0607E" />
+          <path d="M71 75 Q80 71 89 75" fill="none" />
+          <path d="M53 75 L43 72 M107 75 L117 72" fill="none" />
+          <path d="M58 74 L61 72 M88 74 L91 72" stroke="#fff" strokeOpacity="0.7" strokeWidth="2" />
+        </g>
+      );
+    }
     default:
       return null;
   }
@@ -118,6 +173,32 @@ export function BackArt({ id, layer }: { id: ShopItemId | null; layer: "behind" 
       return <path d="M56 106 C42 136 34 168 28 196 Q80 206 132 196 C126 168 118 136 104 106 Z" fill="#7A3E8E" {...stroke} />;
     }
     return <circle cx="80" cy="110" r="3.6" fill="#F2B33D" stroke={INK} strokeWidth="1.6" />;
+  }
+  if (id === "prancha") {
+    if (layer === "behind") {
+      return (
+        <g transform="translate(36 0) rotate(24 80 140)">
+          <path d="M80 62 C100 90 102 170 80 206 C58 170 60 90 80 62 Z" fill="#F2B33D" {...stroke} />
+          <path d="M80 66 L80 202" stroke="#C8553D" strokeWidth="3" />
+        </g>
+      );
+    }
+    return null;
+  }
+  if (id === "asas") {
+    if (layer === "behind") {
+      return (
+        <g {...stroke} fill="#9FD3E0">
+          <path d="M72 116 C52 74 6 66 4 96 C2 120 38 130 72 126 Z" />
+          <path d="M72 128 C44 130 18 152 30 168 C42 182 66 158 74 136 Z" fill="#F4A6B8" />
+          <path d="M88 116 C108 74 154 66 156 96 C158 120 122 130 88 126 Z" />
+          <path d="M88 128 C116 130 142 152 130 168 C118 182 94 158 86 136 Z" fill="#F4A6B8" />
+          <circle cx="24" cy="94" r="5" fill="#fff" strokeWidth="1.4" />
+          <circle cx="136" cy="94" r="5" fill="#fff" strokeWidth="1.4" />
+        </g>
+      );
+    }
+    return null;
   }
   return null;
 }

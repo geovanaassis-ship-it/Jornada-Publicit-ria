@@ -2,6 +2,7 @@ import { useId } from "react";
 import { cn } from "@/lib/utils";
 import {
   HAIR_COLORS,
+  HAIR_HIGHLIGHTS,
   OUTFIT_COLORS,
   SKIN_TONES,
   type AvatarAppearance,
@@ -69,9 +70,22 @@ function HairFront({ style, color }: { style: HairStyle; color: string }) {
   }
 }
 
-function Head({ appearance }: { appearance: AvatarAppearance }) {
+/** Mechas loiras sobre a base escura (morena iluminada). */
+function HairPattern({ id, base, light }: { id: string; base: string; light: string }) {
+  return (
+    <defs>
+      <pattern id={id} width="13" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+        <rect width="13" height="40" fill={base} />
+        <rect x="8" width="1.5" height="40" fill={light} opacity="0.8" />
+        <rect x="3" width="0.8" height="40" fill={light} opacity="0.4" />
+      </pattern>
+    </defs>
+  );
+}
+
+function Head({ appearance, hairFill }: { appearance: AvatarAppearance; hairFill?: string }) {
   const skin = SKIN_TONES[appearance.skin];
-  const hair = HAIR_COLORS[appearance.hairColor];
+  const hair = hairFill ?? HAIR_COLORS[appearance.hairColor];
   return (
     <g>
       <g transform={HEAD_TRANSFORM}>
@@ -172,6 +186,10 @@ export function ExplorerAvatar({
   variant?: "portrait" | "full";
 }) {
   const clipId = useId().replace(/:/g, "");
+  const light = HAIR_HIGHLIGHTS[appearance.hairColor];
+  const hairId = `${clipId}-luzes`;
+  const pattern = light ? <HairPattern id={hairId} base={HAIR_COLORS[appearance.hairColor]} light={light} /> : null;
+  const hairFill = light ? `url(#${hairId})` : undefined;
   const outfit = OUTFIT_COLORS[appearance.outfit];
   const label = title ?? "Avatar";
 
@@ -185,10 +203,11 @@ export function ExplorerAvatar({
         aria-label={label}
         className={cn("shrink-0", className)}
       >
+        {pattern}
         <Pedestal />
         <ellipse cx="80" cy="199" rx="30" ry="5" fill="#000" opacity="0.14" />
         <Body appearance={appearance} full />
-        <Head appearance={appearance} />
+        <Head appearance={appearance} hairFill={hairFill} />
       </svg>
     );
   }
@@ -202,6 +221,7 @@ export function ExplorerAvatar({
       aria-label={label}
       className={cn("shrink-0", className)}
     >
+      {pattern}
       <defs>
         <clipPath id={clipId}>
           <circle cx="80" cy="78" r="62" />
@@ -211,7 +231,7 @@ export function ExplorerAvatar({
       <g clipPath={`url(#${clipId})`}>
         <path d="M10 128 C40 118 60 124 80 118 C104 112 124 120 150 112 L150 150 L10 150 Z" fill={tint(outfit, 0.62)} />
         <Body appearance={appearance} full={false} />
-        <Head appearance={appearance} />
+        <Head appearance={appearance} hairFill={hairFill} />
       </g>
       <circle cx="80" cy="78" r="62" fill="none" stroke={INK} strokeWidth="3" />
     </svg>

@@ -7,6 +7,8 @@ import { updateAvatar } from "@/features/profile/actions";
 import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
 import {
   HAIR_COLORS,
+  HAIR_COLOR_LABELS,
+  HAIR_HIGHLIGHTS,
   HAIR_STYLES,
   HAIR_STYLE_LABELS,
   OUTFIT_COLORS,
@@ -23,7 +25,11 @@ function Swatches({
   colors,
   value,
   onChange,
+  labels,
+  highlights,
 }: {
+  labels?: readonly string[];
+  highlights?: Partial<Record<number, string>>;
   legend: string;
   name: keyof AvatarAppearance;
   colors: readonly string[];
@@ -36,10 +42,14 @@ function Swatches({
       <div className="flex flex-wrap gap-2">
         {colors.map((color, i) => (
           <label key={color} className="relative cursor-pointer">
-            <input type="radio" name={name} value={i} checked={value === i} onChange={() => onChange(i)} className="peer sr-only" />
+            <input type="radio" name={name} value={i} checked={value === i} onChange={() => onChange(i)} className="peer sr-only" aria-label={labels?.[i]} />
             <span
               className="grid size-10 place-items-center rounded-full border-2 border-ink/20 peer-checked:border-ink peer-checked:ring-2 peer-checked:ring-buoy peer-checked:ring-offset-2 peer-focus-visible:outline-3 peer-focus-visible:outline-buoy"
-              style={{ backgroundColor: color }}
+              style={{
+                backgroundColor: color,
+                backgroundImage: highlights?.[i] ? `repeating-linear-gradient(104deg, transparent 0 5px, ${highlights[i]} 5px 7px)` : undefined,
+              }}
+              title={labels?.[i]}
             >
               {value === i ? <Check className="size-4 text-white drop-shadow" aria-hidden /> : null}
             </span>
@@ -108,7 +118,7 @@ export function AvatarEditor({ initial }: { initial: AvatarAppearance }) {
           </div>
         </fieldset>
         <Swatches legend="Tom de pele" name="skin" colors={SKIN_TONES} value={look.skin} onChange={(skin) => setLook({ ...look, skin })} />
-        <Swatches legend="Cor do cabelo" name="hairColor" colors={HAIR_COLORS} value={look.hairColor} onChange={(hairColor) => setLook({ ...look, hairColor })} />
+        <Swatches legend="Cor do cabelo" name="hairColor" colors={HAIR_COLORS} labels={HAIR_COLOR_LABELS} highlights={HAIR_HIGHLIGHTS} value={look.hairColor} onChange={(hairColor) => setLook({ ...look, hairColor })} />
         <Swatches legend="Cor do colete" name="outfit" colors={OUTFIT_COLORS} value={look.outfit} onChange={(outfit) => setLook({ ...look, outfit })} />
         <p className="text-sm text-ink-soft">Chapéus, mochilas e outros itens chegam com a loja, na fase da jornada.</p>
         {!state.ok && <FormMessage message={state.message} />}

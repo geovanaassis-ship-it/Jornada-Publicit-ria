@@ -40,6 +40,7 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 | `20261210000004_notifications.sql` | 4: avisos e lembretes |
 | `20261210000005_rename_nickname.sql` | Gestores podem alterar o nickname de um integrante |
 | `20261210000006_gamification.sql` | 6: XP, moedas, loja e compras (já calcula os pontos do que a equipe fez antes) |
+| `20261211000007_more_shop_items.sql` | Mais 6 itens na loja (gorro, tiara, fones, óculos de coração, prancha, asas) |
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 

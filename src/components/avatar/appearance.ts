@@ -4,7 +4,10 @@
 import { validItemFor, type ShopItemId } from "./items";
 
 export const SKIN_TONES = ["#F6D7C3", "#EBBE9B", "#CC9470", "#9C6644", "#6B4430"] as const;
-export const HAIR_COLORS = ["#2B1D16", "#5A3825", "#A0522D", "#D9A441", "#C9C2BA", "#2E6F8E"] as const;
+export const HAIR_COLORS = ["#2B1D16", "#5A3825", "#A0522D", "#D9A441", "#C9C2BA", "#2E6F8E", "#1F1612"] as const;
+/** Cores com luzes: base escura com mechas (índice → cor das mechas). */
+export const HAIR_HIGHLIGHTS: Partial<Record<number, string>> = { 6: "#E6BE72" };
+export const HAIR_COLOR_LABELS = ["Preto", "Castanho", "Ruivo", "Loiro", "Grisalho", "Azul", "Morena iluminada"] as const;
 export const OUTFIT_COLORS = ["#2E6F8E", "#5E8F5B", "#F2B33D", "#C8553D", "#17324D", "#B88A5B"] as const;
 export const HAIR_STYLES = ["curto", "cacheado", "longo", "coque", "raspado", "franja"] as const;
 
