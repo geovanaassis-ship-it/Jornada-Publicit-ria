@@ -1,4 +1,4 @@
-import { Bell, Map as MapIcon, Store, BookOpen, ChartColumn, CalendarDays, Compass, GraduationCap, KanbanSquare, Library, Settings, Users, type LucideIcon } from "lucide-react";
+import { Bell, Wallet, Map as MapIcon, Store, BookOpen, ChartColumn, CalendarDays, Compass, GraduationCap, KanbanSquare, Library, Settings, Users, type LucideIcon } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -13,6 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/disciplinas", label: "Disciplinas", icon: GraduationCap },
   { href: "/orientacoes", label: "Orientações", icon: BookOpen },
   { href: "/biblioteca", label: "Biblioteca", icon: Library },
+  { href: "/financeiro", label: "Financeiro", icon: Wallet },
   { href: "/equipe", label: "Equipe", icon: Users },
   { href: "/configuracoes", label: "Configurações", icon: Settings },
 ];
