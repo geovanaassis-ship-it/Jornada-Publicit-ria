@@ -13,7 +13,7 @@ import { MissionList, byDueDate } from "@/features/missions/components/mission-l
 import { listDeliverables } from "@/features/academic/queries";
 import { journeyProgress } from "@/features/journey/progress";
 import { EMPTY_STATS, earnedBadges, levelFor } from "@/features/gamification/model";
-import { BadgeStrip } from "@/features/gamification/components/badge-strip";
+import { FrameBadges } from "@/features/gamification/components/frame-badges";
 import { BadgeMedal, TIER_LABELS } from "@/features/gamification/components/badge-medal";
 import { listBalances, listMemberStats } from "@/features/gamification/queries";
 
@@ -49,8 +49,9 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
   return (
     <>
       <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-        <div className="grid h-44 w-36 shrink-0 place-items-end justify-center overflow-hidden rounded-panel border-2 border-ink bg-[linear-gradient(#bfe6ee,#e7f6ef)] pb-1">
+        <div className="relative grid h-44 w-36 shrink-0 place-items-end justify-center overflow-hidden rounded-panel border-2 border-ink bg-[linear-gradient(#bfe6ee,#e7f6ef)] pb-1">
           <ExplorerAvatar variant="full" appearance={member.avatar} size={160} title={`Avatar de ${member.full_name}`} />
+          {earned.length ? <FrameBadges badges={earned} /> : null}
         </div>
         <div className="min-w-0 flex-1">
           <h1 className="text-3xl font-extrabold sm:text-4xl">{member.full_name}</h1>
@@ -75,11 +76,6 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
             </Link>
             <span className="text-ink-soft">para gastar na loja</span>
           </p>
-          {earned.length ? (
-            <a href="#insignias" className="mt-3 inline-flex rounded-chip bg-surface px-2 py-1 ring-1 ring-line hover:ring-ink">
-              <BadgeStrip badges={earned} max={8} size={34} />
-            </a>
-          ) : null}
         </div>
         {isMe ? (
           <Link href="/configuracoes" className={buttonVariants({ variant: "secondary" })}>
