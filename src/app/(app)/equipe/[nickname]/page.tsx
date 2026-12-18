@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Coins } from "lucide-react";
 import { notFound } from "next/navigation";
 import { requireMember } from "@/lib/auth";
 import { getMemberByNickname } from "@/features/profile/queries";
@@ -32,7 +33,9 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
     listMemberStats(),
     listDeliverables(),
   ]);
-  const xp = balances.find((b) => b.profile_id === member.id)?.xp ?? 0;
+  const balance = balances.find((b) => b.profile_id === member.id);
+  const xp = balance?.xp ?? 0;
+  const coins = balance?.coins ?? 0;
   const journey = journeyProgress(deliverables);
   const earned = achievementsFor(stats.get(member.id) ?? { completed: 0, helped: 0, comments: 0, ideas: 0, onTime: 0, purchases: 0 }, {
     regionsConquered: journey.regions.filter((r) => r.state === "conquistada" && r.total > 0).length,
@@ -62,6 +65,13 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
             <span className="text-ink-soft">
               · {xp} XP{earned.length ? ` · ${earned.map((a) => a.name).join(", ")}` : ""}
             </span>
+          </p>
+          <p className="mt-1 inline-flex items-center gap-1.5 text-sm">
+            <Coins aria-hidden className="size-4 text-buoy" />
+            <Link href="/loja" className="font-bold tabular-nums underline-offset-2 hover:underline">
+              {coins} {coins === 1 ? "moeda" : "moedas"}
+            </Link>
+            <span className="text-ink-soft">para gastar na loja</span>
           </p>
         </div>
         {isMe ? (
