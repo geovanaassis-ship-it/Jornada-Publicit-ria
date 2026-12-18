@@ -50,6 +50,8 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 | `20261218000013_closet.sql` | Guarda-roupa na loja: penteados, roupas, calçados e acessórios |
 | `20261218000014_deposit_rewards.sql` | Depósito rende moedas (1 a cada R$ 10) e um vale-roupa a cada R$ 100, com aviso de parabéns |
 | `20261218000015_circus_cosmos.sql` | Coleção circo, cosmos e heroínas (21 itens novos na loja) |
+| `20261218000016_christmas.sql` | Coleção de Natal grátis até 05/01/2027 |
+| `20261218000017_christmas_notice.sql` | Aviso da coleção de Natal para a equipe (site e e-mail) |
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 

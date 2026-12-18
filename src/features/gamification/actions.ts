@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getActionMember } from "@/lib/auth";
 import { friendlyDbError } from "@/lib/errors";
 import type { ActionState } from "@/lib/types";
-import { ITEM_SLOTS, VOUCHER_SLOTS, itemById, type ItemSlot } from "@/components/avatar/items";
+import { ITEM_SLOTS, VOUCHER_SLOTS, isExpired, itemById, seasonalUntil, type ItemSlot } from "@/components/avatar/items";
 
 const SESSION_EXPIRED: ActionState = { ok: false, message: "Sua sessão expirou. Entre de novo." };
 const MISSING_MIGRATION = "A loja ainda não está no banco. Rode o arquivo 20261210000006_gamification.sql no Supabase.";
@@ -15,6 +15,7 @@ export async function buyItem(_prev: ActionState, formData: FormData): Promise<A
   if (!me) return SESSION_EXPIRED;
   const item = itemById(String(formData.get("item") ?? ""));
   if (!item) return { ok: false, message: "Item não encontrado." };
+  if (seasonalUntil(item.id)) return { ok: false, message: "Os itens de Natal são grátis: é só tocar em Usar." };
 
   const supabase = await createClient();
   const { error } = await supabase.rpc("buy_item", { p_item: item.id });
@@ -52,6 +53,7 @@ export async function equipItem(_prev: ActionState, formData: FormData): Promise
   const raw = String(formData.get("item") ?? "");
   const item = raw ? itemById(raw) : null;
   if (raw && (!item || item.slot !== slot)) return { ok: false, message: "Escolha um item válido." };
+  if (item && isExpired(item.id)) return { ok: false, message: "A coleção de Natal já voltou para o Polo Norte." };
 
   const supabase = await createClient();
   const avatar = { ...me.avatar, [slot]: item?.id ?? null };

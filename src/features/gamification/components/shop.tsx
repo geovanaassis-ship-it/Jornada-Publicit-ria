@@ -2,11 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { Coins, Check, Ticket } from "lucide-react";
+import { Coins, Check, Gift, Ticket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
 import type { AvatarAppearance } from "@/components/avatar/appearance";
-import { ITEM_SLOTS, SHOP_ITEMS, SLOT_LABELS, VOUCHER_SLOTS, type ShopItemId } from "@/components/avatar/items";
+import { ITEM_SLOTS, SHOP_ITEMS, SLOT_LABELS, VOUCHER_SLOTS, isExpired, seasonalUntil, type ShopItemId } from "@/components/avatar/items";
 import { cn } from "@/lib/utils";
 import type { ActionState } from "@/lib/types";
 import { buyItem, equipItem, redeemVoucher } from "../actions";
@@ -21,6 +21,7 @@ export function Shop({ avatar, coins, vouchers, owned }: { avatar: AvatarAppeara
   const [preview, setPreview] = useState<ShopItemId | null>(null);
   const [pending, start] = useTransition();
   const ownedSet = new Set(owned);
+  const seasonal = SHOP_ITEMS.filter((i) => seasonalUntil(i.id) && !isExpired(i.id));
   const previewItem = SHOP_ITEMS.find((i) => i.id === preview) ?? null;
   const shown: AvatarAppearance = previewItem ? { ...avatar, [previewItem.slot]: previewItem.id } : avatar;
 
@@ -61,11 +62,56 @@ export function Shop({ avatar, coins, vouchers, owned }: { avatar: AvatarAppeara
       </aside>
 
       <div className="space-y-6">
+        {seasonal.length ? (
+          <section aria-labelledby="natal" className="rounded-panel border-2 border-signal/40 bg-surface p-4">
+            <h2 id="natal" className="flex items-center gap-2 text-lg font-bold">
+              <Gift aria-hidden className="size-5 text-signal" /> Coleção de Natal
+            </h2>
+            <p className="text-sm text-ink-soft">Grátis para toda a equipe até 5 de janeiro. Depois as peças voltam para o Polo Norte.</p>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              {seasonal.map((item) => {
+                const wearing = avatar[item.slot] === item.id;
+                const full = item.slot === "bottom" || item.slot === "shoes";
+                return (
+                  <li
+                    key={item.id}
+                    className={cn(
+                      "flex items-center gap-3 rounded-panel border bg-surface p-3",
+                      preview === item.id ? "border-ocean ring-2 ring-ocean-tint" : "border-line",
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setPreview(preview === item.id ? null : item.id)}
+                      aria-pressed={preview === item.id}
+                      aria-label={`Provar ${item.name}`}
+                      className="shrink-0 rounded-chip bg-paper p-1"
+                    >
+                      <ExplorerAvatar appearance={{ ...avatar, [item.slot]: item.id }} size={56} variant={full ? "full" : "portrait"} />
+                    </button>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold leading-tight">{item.name}</p>
+                      <p className="text-sm text-ink-soft">{wearing ? "Usando agora" : "Grátis até 5/1"}</p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant={wearing ? "secondary" : "primary"}
+                      disabled={pending}
+                      onClick={() => run(() => equipItem({ ok: false }, form({ slot: item.slot, item: wearing ? "" : item.id })))}
+                    >
+                      {wearing ? "Tirar" : (<><Check aria-hidden /> Usar</>)}
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ) : null}
         {ITEM_SLOTS.map((slot) => (
           <section key={slot} aria-labelledby={`slot-${slot}`}>
             <h2 id={`slot-${slot}`} className="text-lg font-bold">{SLOT_LABELS[slot]}</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-              {SHOP_ITEMS.filter((i) => i.slot === slot).map((item) => {
+              {SHOP_ITEMS.filter((i) => i.slot === slot && !seasonalUntil(i.id)).map((item) => {
                 const has = ownedSet.has(item.id);
                 const wearing = avatar[slot] === item.id;
                 const affordable = coins >= item.price;

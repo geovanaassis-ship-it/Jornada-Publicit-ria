@@ -8,7 +8,8 @@ export type NotificationKind =
   | "prazo_entregavel"
   | "orientacao_amanha"
   | "deposito_mes"
-  | "vale_roupa";
+  | "vale_roupa"
+  | "novidade";
 
 export type EmailStatus = "pendente" | "enviando" | "enviado" | "falhou" | "sem_configuracao" | "desligado";
 

@@ -18,6 +18,9 @@ export const SLOT_LABELS: Record<ItemSlot, string> = {
   back: "Costas",
 };
 
+/** Último dia (horário de Brasília) da coleção de Natal. */
+export const CHRISTMAS_UNTIL = "2027-01-05";
+
 export const SHOP_ITEMS = [
   { id: "bone", name: "Boné", slot: "hat", price: 20 },
   { id: "coroa_flores", name: "Coroa de flores", slot: "hat", price: 30 },
@@ -90,7 +93,23 @@ export const SHOP_ITEMS = [
   { id: "balao_estrela", name: "Balão de estrelas", slot: "accessory", price: 30 },
   { id: "pulseiras_spike", name: "Pulseiras de spikes", slot: "accessory", price: 30 },
   { id: "capa_estrelada", name: "Capa de céu estrelado", slot: "back", price: 70 },
-] as const satisfies readonly { id: string; name: string; slot: ItemSlot; price: number }[];
+  // Coleção de Natal: grátis para todos até 5 de janeiro de 2027 (não se compra).
+  { id: "gorro_natal", name: "Gorro de Natal", slot: "hat", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "gorro_barba_noel", name: "Gorro e barba de Papai Noel", slot: "hat", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "chifres_rena", name: "Chifres e nariz de rena", slot: "hat", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "chapeu_duende", name: "Chapéu de duende", slot: "hat", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "casaco_noel", name: "Casaco de Papai Noel", slot: "top", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "vestido_mamae_noel", name: "Vestido de Mamãe Noel", slot: "top", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "moletom_rena", name: "Moletom de rena", slot: "top", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "tunica_duende", name: "Túnica de duende", slot: "top", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "calca_noel", name: "Calça de Papai Noel", slot: "bottom", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "saia_mamae_noel", name: "Saia de Mamãe Noel", slot: "bottom", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "calca_duende", name: "Calça listrada de duende", slot: "bottom", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "botas_noel", name: "Botas de Papai Noel", slot: "shoes", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "sapatos_duende", name: "Sapatinhos de duende", slot: "shoes", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "cachecol_natal", name: "Cachecol natalino", slot: "accessory", price: 1, until: CHRISTMAS_UNTIL },
+  { id: "saco_presentes", name: "Saco de presentes", slot: "back", price: 1, until: CHRISTMAS_UNTIL },
+] as const satisfies readonly { id: string; name: string; slot: ItemSlot; price: number; until?: string }[];
 
 export type ShopItemId = (typeof SHOP_ITEMS)[number]["id"];
 
@@ -98,8 +117,24 @@ export function itemById(id: string | null | undefined) {
   return SHOP_ITEMS.find((i) => i.id === id) ?? null;
 }
 
+/** Data de hoje em Brasília (AAAA-MM-DD). */
+export function todayInBrazil(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(now);
+}
+
+/** Item de temporada: grátis para todos até a data; depois some. */
+export function seasonalUntil(id: string | null | undefined): string | null {
+  const item = itemById(id);
+  return item && "until" in item ? item.until : null;
+}
+
+export function isExpired(id: string | null | undefined, today = todayInBrazil()) {
+  const until = seasonalUntil(id);
+  return until !== null && today > until;
+}
+
 /** Aceita só um item que exista e seja daquele lugar. */
-export function validItemFor(slot: ItemSlot, value: unknown): ShopItemId | null {
+export function validItemFor(slot: ItemSlot, value: unknown, today?: string): ShopItemId | null {
   const item = typeof value === "string" ? itemById(value) : null;
-  return item && item.slot === slot ? item.id : null;
+  return item && item.slot === slot && !isExpired(item.id, today) ? item.id : null;
 }

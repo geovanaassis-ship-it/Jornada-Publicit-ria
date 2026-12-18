@@ -201,6 +201,46 @@ export function HatArt({ id }: { id: ShopItemId | null }) {
           <path d="M44 50 C52 34 64 28 80 27" fill="none" stroke="#7B4FA3" strokeWidth="2" />
         </g>
       );
+    case "gorro_natal":
+    case "gorro_barba_noel":
+      return (
+        <g>
+          {id === "gorro_barba_noel" ? (
+            <g>
+              <path d="M44 82 C44 112 66 124 80 124 C94 124 116 112 116 82 C108 96 94 99 80 99 C66 99 52 96 44 82 Z" fill="#FBF7F0" {...stroke} />
+              <path d="M80 92 C74 86 64 88 62 95 C68 96 76 96 80 92 C84 96 92 96 98 95 C96 88 86 86 80 92 Z" fill="#FBF7F0" {...stroke} strokeWidth="1.8" />
+              <circle cx="80" cy="88" r="3.4" fill="#E9806B" stroke={INK} strokeWidth="1.4" />
+            </g>
+          ) : null}
+          <path d="M44 56 C44 30 62 18 82 20 C104 22 122 36 128 64 C120 50 112 44 106 44 L116 56 Z" fill="#C8323C" {...stroke} />
+          <rect x="38" y="50" width="84" height="13" rx="6.5" fill="#FBF7F0" {...stroke} />
+          <circle cx="128" cy="66" r="7" fill="#FBF7F0" {...stroke} />
+        </g>
+      );
+    case "chifres_rena":
+      return (
+        <g>
+          <path d="M40 60 Q42 26 80 24 Q118 26 120 60" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+          <path d="M40 60 Q42 26 80 24 Q118 26 120 60" fill="none" stroke="#8B5A3C" strokeWidth="4" strokeLinecap="round" />
+          {[1, -1].map((d) => (
+            <g key={d} transform={d === -1 ? "translate(160 0) scale(-1 1)" : undefined} fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M58 32 C54 22 50 14 42 8 M53 22 C48 20 44 20 40 22 M50 15 C52 10 52 6 50 2" stroke={INK} strokeWidth="6" />
+              <path d="M58 32 C54 22 50 14 42 8 M53 22 C48 20 44 20 40 22 M50 15 C52 10 52 6 50 2" stroke="#B98B5E" strokeWidth="3" />
+            </g>
+          ))}
+          <circle cx="80" cy="87" r="5.4" fill="#D93636" stroke={INK} strokeWidth="1.8" />
+          <circle cx="78.4" cy="85.4" r="1.6" fill="#fff" opacity="0.7" />
+        </g>
+      );
+    case "chapeu_duende":
+      return (
+        <g>
+          <path d="M42 56 C44 34 60 22 80 22 C96 22 108 30 116 42 C126 40 134 34 138 24 C136 40 128 50 116 54 L118 56 Z" fill="#2F8A4E" {...stroke} />
+          <path d="M38 52 L122 52 L120 62 L40 62 Z" fill="#C8323C" {...stroke} />
+          <path d="M44 62 L50 70 L56 62 L62 70 L68 62 L74 70 L80 62 L86 70 L92 62 L98 70 L104 62 L110 70 L116 62" fill="#C8323C" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+          <circle cx="139" cy="22" r="4.4" fill="#E2B94C" {...stroke} strokeWidth="1.6" />
+        </g>
+      );
     default:
       return null;
   }
@@ -329,6 +369,20 @@ export function BackArt({ id, layer }: { id: ShopItemId | null; layer: "behind" 
         <path d={starPath(80, 110, 4)} fill="#E2B94C" stroke={INK} strokeWidth="1.2" />
       </g>
     );
+  }
+  if (id === "saco_presentes") {
+    if (layer === "behind") {
+      return (
+        <g>
+          <path d="M104 104 C134 96 148 120 146 150 C144 170 122 176 108 168 C98 150 96 122 104 104 Z" fill="#B98B5E" {...stroke} />
+          <rect x="108" y="88" width="16" height="16" rx="2" fill="#2F8A4E" {...stroke} strokeWidth="1.8" />
+          <rect x="122" y="92" width="14" height="14" rx="2" fill="#C8323C" {...stroke} strokeWidth="1.8" transform="rotate(14 129 99)" />
+          <path d="M116 88 L116 104 M108 96 L124 96" stroke="#E2B94C" strokeWidth="2" />
+          <path d="M108 104 Q124 112 138 104" fill="none" stroke="#C8323C" strokeWidth="3" />
+        </g>
+      );
+    }
+    return <path d="M100 108 C86 122 66 136 54 146" fill="none" stroke="#C8323C" strokeWidth="3" strokeLinecap="round" />;
   }
   if (id === "asas") {
     if (layer === "behind") {
