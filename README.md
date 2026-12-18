@@ -55,6 +55,8 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 
+As **insígnias** (25 medalhas de bronze, prata, ouro e lendária, em Jornada e no perfil) são calculadas a partir do que já está no banco: não precisam de SQL novo.
+
 A biblioteca guarda **links** (Drive, Canva, Figma, artigos), não arquivos enviados ao site.
 
 ### 3. Definir o código de configuração

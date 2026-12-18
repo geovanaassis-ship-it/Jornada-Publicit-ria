@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { journeyProgress } from "@/features/journey/progress";
-import { achievementsFor, countByReason, levelFor, xpForLevel } from "@/features/gamification/model";
+import { EMPTY_STATS, achievementsFor, countByReason, levelFor, xpForLevel } from "@/features/gamification/model";
 
 const d = (region: number | null, status: "pendente" | "entregue", archived_at: string | null = null) => ({ region, status, archived_at });
 
@@ -59,9 +59,10 @@ describe("níveis", () => {
 
 describe("conquistas", () => {
   it("marca o que foi alcançado e limita o progresso à meta", () => {
-    const list = achievementsFor({ completed: 12, helped: 2, comments: 0, ideas: 3, onTime: 5, purchases: 3 }, { regionsConquered: 0, finished: false });
+    const list = achievementsFor({ ...EMPTY_STATS, completed: 12, helped: 2, ideas: 3, onTime: 5, purchases: 3, deposited: 160.5, pioneer: 1, ideasSent: 1 }, { regionsConquered: 0, finished: false });
     const done = Object.fromEntries(list.map((a) => [a.id, a.done]));
-    expect(done).toMatchObject({ "primeiros-passos": true, "mao-na-massa": true, "mao-amiga": false, "boa-ideia": true, pontual: true, colecionador: true, "primeira-ilha": false, formatura: false });
+    expect(done).toMatchObject({ "primeiros-passos": true, embalo: true, "mao-na-massa": true, "lenda-da-tripulacao": false, "mao-amiga": false, "boa-ideia": true, pontual: true, colecionador: true, "primeira-ilha": false, formatura: false, "primeira-pegada": true, faisca: true, "chuva-de-ideias": false, cofrinho: true, "caixinha-cheia": true, mecenas: false });
+    expect(list.find((a) => a.id === "mecenas")?.value).toBe(160);
     expect(list.find((a) => a.id === "mao-na-massa")?.value).toBe(10);
   });
 

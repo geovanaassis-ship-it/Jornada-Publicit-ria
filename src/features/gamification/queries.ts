@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { finishedLate } from "@/features/insights/model";
-import type { MemberStats } from "./model";
+import { EMPTY_STATS, type MemberStats } from "./model";
 
 export type Balance = { profile_id: string; xp: number; coins: number; coins_earned: number; coins_spent: number; vouchers_left: number };
 
@@ -26,21 +26,25 @@ export const listPurchases = cache(async (): Promise<{ profile_id: string; item_
   return data ?? [];
 });
 
-/** Números de cada integrante para as conquistas. */
+/** Números de cada integrante para as insígnias. */
 export const listMemberStats = cache(async (): Promise<Map<string, MemberStats>> => {
   const supabase = await createClient();
-  const [rewards, purchases, missions] = await Promise.all([
+  const [rewards, purchases, missions, ideas, votes, deposits] = await Promise.all([
     supabase.from("rewards").select("profile_id, reason"),
     listPurchases(),
     supabase.from("missions").select("owner_id, due_date, completed_at").eq("status", "concluida"),
+    supabase.from("ideas").select("id, created_by"),
+    supabase.from("idea_votes").select("profile_id, idea_id"),
+    supabase.from("finance_deposits").select("profile_id, amount").is("archived_at", null),
   ]);
   if (rewards.error) fail("ganhos", rewards.error);
   if (missions.error) fail("missões", missions.error);
+  // Brainstorm e Financeiro são opcionais: sem as tabelas, as insígnias deles ficam em zero.
 
   const stats = new Map<string, MemberStats>();
   const get = (id: string) => {
     let s = stats.get(id);
-    if (!s) stats.set(id, (s = { completed: 0, helped: 0, comments: 0, ideas: 0, onTime: 0, purchases: 0 }));
+    if (!s) stats.set(id, (s = { ...EMPTY_STATS }));
     return s;
   };
   for (const r of rewards.data ?? []) {
@@ -50,8 +54,19 @@ export const listMemberStats = cache(async (): Promise<Map<string, MemberStats>>
     else if (r.reason === "ideia_aprovada") get(r.profile_id).ideas++;
   }
   for (const p of purchases) get(p.profile_id).purchases++;
+  let first: { owner: string; at: string } | null = null;
   for (const m of missions.data ?? []) {
     if (m.owner_id && m.due_date && m.completed_at && !finishedLate({ due_date: m.due_date, completed_at: m.completed_at })) get(m.owner_id).onTime++;
+    if (m.owner_id && m.completed_at && (!first || m.completed_at < first.at)) first = { owner: m.owner_id, at: m.completed_at };
   }
+  if (first) get(first.owner).pioneer = 1;
+  const author = new Map<string, string | null>();
+  for (const i of ideas.data ?? []) {
+    author.set(i.id, i.created_by);
+    if (i.created_by) get(i.created_by).ideasSent++;
+  }
+  // Só contam notas em ideias de colegas.
+  for (const v of votes.data ?? []) if (author.get(v.idea_id) !== v.profile_id) get(v.profile_id).votes++;
+  for (const d of deposits.data ?? []) get(d.profile_id).deposited += Number(d.amount);
   return stats;
 });

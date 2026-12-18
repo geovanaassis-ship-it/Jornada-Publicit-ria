@@ -12,7 +12,8 @@ import { WorkloadBar } from "@/features/missions/components/workload-bar";
 import { MissionList, byDueDate } from "@/features/missions/components/mission-list";
 import { listDeliverables } from "@/features/academic/queries";
 import { journeyProgress } from "@/features/journey/progress";
-import { achievementsFor, levelFor } from "@/features/gamification/model";
+import { EMPTY_STATS, achievementsFor, levelFor } from "@/features/gamification/model";
+import { BadgeMedal, TIER_LABELS } from "@/features/gamification/components/badge-medal";
 import { listBalances, listMemberStats } from "@/features/gamification/queries";
 
 export async function generateMetadata({ params }: PageProps<"/equipe/[nickname]">): Promise<Metadata> {
@@ -37,7 +38,7 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
   const xp = balance?.xp ?? 0;
   const coins = balance?.coins ?? 0;
   const journey = journeyProgress(deliverables);
-  const earned = achievementsFor(stats.get(member.id) ?? { completed: 0, helped: 0, comments: 0, ideas: 0, onTime: 0, purchases: 0 }, {
+  const earned = achievementsFor(stats.get(member.id) ?? EMPTY_STATS, {
     regionsConquered: journey.regions.filter((r) => r.state === "conquistada" && r.total > 0).length,
     finished: journey.finished,
   }).filter((a) => a.done);
@@ -63,7 +64,7 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
               Nível {levelFor(xp).level}
             </Link>{" "}
             <span className="text-ink-soft">
-              · {xp} XP{earned.length ? ` · ${earned.map((a) => a.name).join(", ")}` : ""}
+              · {xp} XP · {earned.length} {earned.length === 1 ? "insígnia" : "insígnias"}
             </span>
           </p>
           <p className="mt-1 inline-flex items-center gap-1.5 text-sm">
@@ -81,7 +82,26 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
         ) : null}
       </div>
 
-      <section aria-labelledby="carga" className="mt-8 rounded-panel border border-line bg-surface p-5">
+      <section aria-labelledby="insignias" className="mt-8 rounded-panel border border-line bg-surface p-5">
+        <h2 id="insignias" className="mb-3 text-xl font-bold">Insígnias</h2>
+        {earned.length ? (
+          <ul className="flex flex-wrap gap-x-4 gap-y-3">
+            {earned.map((a) => (
+              <li key={a.id} className="flex w-24 flex-col items-center gap-1 text-center" title={a.description}>
+                <BadgeMedal tier={a.tier} icon={a.icon} earned size={52} />
+                <span className="text-xs font-bold leading-tight">{a.name}</span>
+                <span className="text-[11px] leading-none text-ink-soft">{TIER_LABELS[a.tier]}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-ink-soft">
+            {isMe ? "Você ainda não tem insígnias. Veja na Jornada o que falta para a primeira." : `${first} ainda não tem insígnias.`}
+          </p>
+        )}
+      </section>
+
+      <section aria-labelledby="carga" className="mt-6 rounded-panel border border-line bg-surface p-5">
         <h2 id="carga" className="mb-3 text-xl font-bold">Carga da semana</h2>
         <WorkloadBar openEffort={load?.open_effort ?? 0} capacity={load?.weekly_capacity ?? member.weekly_capacity} />
         <p className="mt-2 text-sm text-ink-soft">

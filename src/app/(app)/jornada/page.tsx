@@ -10,7 +10,8 @@ import { Button } from "@/components/ui/button";
 import { listMembers } from "@/features/profile/queries";
 import { listDeliverables } from "@/features/academic/queries";
 import { journeyProgress } from "@/features/journey/progress";
-import { achievementsFor, levelFor } from "@/features/gamification/model";
+import { EMPTY_STATS, achievementsFor, levelFor } from "@/features/gamification/model";
+import { BadgeMedal, TIER_LABELS } from "@/features/gamification/components/badge-medal";
 import { listBalances, listMemberStats } from "@/features/gamification/queries";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +44,7 @@ export default async function JourneyPage() {
   const mine = balanceOf.get(me.id) ?? { xp: 0, coins: 0 };
   const teamXp = members.reduce((sum, m) => sum + (balanceOf.get(m.id)?.xp ?? 0), 0);
   const team = { regionsConquered: journey.regions.filter((r) => r.state === "conquistada" && r.total > 0).length, finished: journey.finished };
-  const achievements = achievementsFor(stats.get(me.id) ?? { completed: 0, helped: 0, comments: 0, ideas: 0, onTime: 0, purchases: 0 }, team);
+  const achievements = achievementsFor(stats.get(me.id) ?? EMPTY_STATS, team);
   const currentRegion = journey.regions[journey.current - 1];
   const byRegion = Map.groupBy(deliverables.filter((d) => d.region !== null), (d) => d.region as number);
   const noRegion = deliverables.filter((d) => d.region === null).length;
@@ -152,29 +153,34 @@ export default async function JourneyPage() {
 
           <section aria-labelledby="conquistas" className="rounded-panel border border-line bg-surface p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="conquistas" className="text-lg font-bold">Suas conquistas</h2>
+              <h2 id="conquistas" className="text-lg font-bold">
+                Suas insígnias <span className="text-ink-soft tabular-nums">· {achievements.filter((a) => a.done).length} de {achievements.length}</span>
+              </h2>
               <p className="flex items-center gap-1.5 text-sm font-bold tabular-nums">
                 <Coins aria-hidden className="size-4 text-buoy" /> {mine.coins} moedas
               </p>
             </div>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {achievements.map((a) => (
+              {[...achievements].sort((a, b) => Number(b.done) - Number(a.done)).map((a) => (
                 <li key={a.id} className={cn("flex items-center gap-3 rounded-panel border p-3", a.done ? "border-buoy bg-buoy-tint" : "border-line")}>
-                  <span
-                    aria-hidden
-                    className={cn("grid size-9 shrink-0 place-items-center rounded-full", a.done ? "bg-buoy text-ink" : "bg-paper-deep text-ink-faint")}
-                  >
-                    <Check className="size-5" />
-                  </span>
-                  <div className="min-w-0">
+                  <BadgeMedal tier={a.tier} icon={a.icon} earned={a.done} size={44} />
+                  <div className="min-w-0 flex-1">
                     <p className="font-bold leading-tight">
                       {a.name}
+                      <span className="ml-1.5 text-xs font-normal text-ink-soft">{TIER_LABELS[a.tier]}</span>
                       <span className="sr-only">{a.done ? " (conquistada)" : " (ainda não)"}</span>
                     </p>
-                    <p className="text-sm text-ink-soft">
-                      {a.description}
-                      {a.done || a.goal === 1 ? "" : ` · ${a.value} de ${a.goal}`}
-                    </p>
+                    <p className="text-sm text-ink-soft">{a.description}</p>
+                    {!a.done && a.goal > 1 ? (
+                      <div className="mt-1.5 flex items-center gap-2">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper-deep">
+                          <div className="h-full rounded-full bg-ocean" style={{ width: `${(a.value / a.goal) * 100}%` }} />
+                        </div>
+                        <span className="text-xs tabular-nums text-ink-soft">
+                          {a.unit === "reais" ? `R$ ${a.value} de R$ ${a.goal}` : `${a.value} de ${a.goal}`}
+                        </span>
+                      </div>
+                    ) : null}
                   </div>
                 </li>
               ))}
