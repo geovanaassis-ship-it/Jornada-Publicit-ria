@@ -6,6 +6,7 @@ import { Dialog as D } from "radix-ui";
 import { Bell, Menu, X } from "lucide-react";
 import { CompassMark } from "@/components/art/compass-mark";
 import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
+import { BadgeMedal } from "@/features/gamification/components/badge-medal";
 import { SidebarContent, type CrewMember } from "./sidebar-content";
 
 export function MobileHeader({ me, crew, unread = 0 }: { me: CrewMember; crew: CrewMember[]; unread?: number }) {
@@ -39,8 +40,16 @@ export function MobileHeader({ me, crew, unread = 0 }: { me: CrewMember; crew: C
         {/* faixa com a tripulação, sempre à mão no celular */}
         <div className="ml-auto flex -space-x-2">
           {crew.slice(0, 6).map((m) => (
-            <Link key={m.id} href={`/equipe/${m.nickname}`} aria-label={`Perfil de ${m.full_name}`} className="rounded-full ring-2 ring-paper">
+            <Link
+              key={m.id}
+              href={`/equipe/${m.nickname}`}
+              aria-label={`Perfil de ${m.full_name}${m.badges.length ? `, ${m.badges.length} ${m.badges.length === 1 ? "insígnia" : "insígnias"}` : ""}`}
+              className="relative rounded-full ring-2 ring-paper"
+            >
               <ExplorerAvatar appearance={m.avatar} size={28} title="" />
+              {m.badges[0] ? (
+                <BadgeMedal tier={m.badges[0].tier} icon={m.badges[0].icon} earned size={13} className="absolute -right-1 -bottom-1" />
+              ) : null}
             </Link>
           ))}
         </div>

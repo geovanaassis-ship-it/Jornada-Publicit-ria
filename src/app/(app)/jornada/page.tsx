@@ -12,7 +12,8 @@ import { listDeliverables } from "@/features/academic/queries";
 import { journeyProgress } from "@/features/journey/progress";
 import { EMPTY_STATS, achievementsFor, levelFor } from "@/features/gamification/model";
 import { BadgeMedal, TIER_LABELS } from "@/features/gamification/components/badge-medal";
-import { listBalances, listMemberStats } from "@/features/gamification/queries";
+import { listBadgesByMember, listBalances, listMemberStats } from "@/features/gamification/queries";
+import { BadgeStrip } from "@/features/gamification/components/badge-strip";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Jornada" };
@@ -37,7 +38,13 @@ function LevelBar({ xp }: { xp: number }) {
 export default async function JourneyPage() {
   const me = await requireMember();
   await connection();
-  const [members, deliverables, balances, stats] = await Promise.all([listMembers(), listDeliverables(), listBalances(), listMemberStats()]);
+  const [members, deliverables, balances, stats, badgesOf] = await Promise.all([
+    listMembers(),
+    listDeliverables(),
+    listBalances(),
+    listMemberStats(),
+    listBadgesByMember(),
+  ]);
 
   const journey = journeyProgress(deliverables);
   const balanceOf = new Map(balances.map((b) => [b.profile_id, b]));
@@ -143,6 +150,7 @@ export default async function JourneyPage() {
                       <Link href={`/equipe/${m.nickname}`} className="block truncate font-bold underline-offset-2 hover:underline">
                         {m.full_name}{m.id === me.id ? " (você)" : ""}
                       </Link>
+                      <BadgeStrip badges={badgesOf(m.id)} max={5} size={18} className="mt-0.5" />
                       <LevelBar xp={b.xp} />
                     </div>
                   </li>

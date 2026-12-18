@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { journeyProgress } from "@/features/journey/progress";
-import { EMPTY_STATS, achievementsFor, countByReason, levelFor, xpForLevel } from "@/features/gamification/model";
+import { EMPTY_STATS, achievementsFor, earnedBadges, countByReason, levelFor, xpForLevel } from "@/features/gamification/model";
 
 const d = (region: number | null, status: "pendente" | "entregue", archived_at: string | null = null) => ({ region, status, archived_at });
 
@@ -74,5 +74,12 @@ describe("conquistas", () => {
     ]);
     expect(m.get("a")?.comentario).toBe(2);
     expect(m.get("b")?.entrega).toBe(1);
+  });
+});
+
+describe("earnedBadges", () => {
+  it("lista só as conquistadas, das mais raras para as mais comuns", () => {
+    const list = earnedBadges({ ...EMPTY_STATS, completed: 5, pioneer: 1, comments: 1 }, { regionsConquered: 0, finished: false });
+    expect(list.map((b) => b.id)).toEqual(["primeira-pegada", "embalo", "primeiros-passos", "primeira-palavra"]);
   });
 });

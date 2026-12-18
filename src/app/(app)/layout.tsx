@@ -4,14 +4,24 @@ import { SidebarContent, type CrewMember } from "@/components/layout/sidebar-con
 import { MobileHeader } from "@/components/layout/mobile-header";
 import { missingMigrations } from "@/lib/schema-check";
 import { countUnread } from "@/features/notifications/queries";
+import { listBadgesByMember } from "@/features/gamification/queries";
+import type { Badge } from "@/features/gamification/model";
 
-function toCrew(p: { id: string; nickname: string; full_name: string; avatar: CrewMember["avatar"] }): CrewMember {
-  return { id: p.id, nickname: p.nickname, full_name: p.full_name, avatar: p.avatar };
+type Person = { id: string; nickname: string; full_name: string; avatar: CrewMember["avatar"] };
+
+/** Insígnias de todos, para aparecerem ao lado do avatar. Se o banco ainda não estiver em dia, a lateral fica sem elas. */
+async function badgesLookup(): Promise<(id: string) => Badge[]> {
+  try {
+    return await listBadgesByMember();
+  } catch {
+    return () => [];
+  }
 }
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const me = await requireMember();
-  const [members, missing, unread] = await Promise.all([listMembers(), missingMigrations(), countUnread()]);
+  const [members, missing, unread, badgesOf] = await Promise.all([listMembers(), missingMigrations(), countUnread(), badgesLookup()]);
+  const toCrew = (p: Person): CrewMember => ({ id: p.id, nickname: p.nickname, full_name: p.full_name, avatar: p.avatar, badges: badgesOf(p.id) });
   const crew = members.map(toCrew);
 
   return (

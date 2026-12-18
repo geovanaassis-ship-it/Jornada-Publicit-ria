@@ -8,6 +8,8 @@ import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
 import { CompassMark } from "@/components/art/compass-mark";
 import type { AvatarAppearance } from "@/components/avatar/appearance";
 import { signOut } from "@/features/auth/actions";
+import { BadgeStrip } from "@/features/gamification/components/badge-strip";
+import type { Badge } from "@/features/gamification/model";
 import { NAV_ITEMS } from "./nav";
 
 export type CrewMember = {
@@ -15,6 +17,8 @@ export type CrewMember = {
   nickname: string;
   full_name: string;
   avatar: AvatarAppearance;
+  /** Insígnias conquistadas, das mais raras às mais comuns */
+  badges: Badge[];
 };
 
 function isActive(pathname: string, href: string) {
@@ -95,10 +99,11 @@ export function SidebarContent({
                   )}
                 >
                   <ExplorerAvatar appearance={m.avatar} size={36} title="" />
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block truncate text-[0.95rem] font-bold">{m.full_name.split(" ")[0]}</span>
                     <span className="block truncate text-xs text-ink-soft">@{m.nickname}</span>
                   </span>
+                  <BadgeStrip badges={m.badges} max={3} size={20} className="shrink-0" />
                 </Link>
               </li>
             );

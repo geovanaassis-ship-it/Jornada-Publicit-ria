@@ -12,7 +12,8 @@ import { WorkloadBar } from "@/features/missions/components/workload-bar";
 import { MissionList, byDueDate } from "@/features/missions/components/mission-list";
 import { listDeliverables } from "@/features/academic/queries";
 import { journeyProgress } from "@/features/journey/progress";
-import { EMPTY_STATS, achievementsFor, levelFor } from "@/features/gamification/model";
+import { EMPTY_STATS, earnedBadges, levelFor } from "@/features/gamification/model";
+import { BadgeStrip } from "@/features/gamification/components/badge-strip";
 import { BadgeMedal, TIER_LABELS } from "@/features/gamification/components/badge-medal";
 import { listBalances, listMemberStats } from "@/features/gamification/queries";
 
@@ -38,10 +39,10 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
   const xp = balance?.xp ?? 0;
   const coins = balance?.coins ?? 0;
   const journey = journeyProgress(deliverables);
-  const earned = achievementsFor(stats.get(member.id) ?? EMPTY_STATS, {
+  const earned = earnedBadges(stats.get(member.id) ?? EMPTY_STATS, {
     regionsConquered: journey.regions.filter((r) => r.state === "conquistada" && r.total > 0).length,
     finished: journey.finished,
-  }).filter((a) => a.done);
+  });
   const load = workload.find((w) => w.profile_id === member.id);
   const first = member.full_name.split(" ")[0];
 
@@ -74,6 +75,11 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
             </Link>
             <span className="text-ink-soft">para gastar na loja</span>
           </p>
+          {earned.length ? (
+            <a href="#insignias" className="mt-3 inline-flex rounded-chip bg-surface px-2 py-1 ring-1 ring-line hover:ring-ink">
+              <BadgeStrip badges={earned} max={8} size={34} />
+            </a>
+          ) : null}
         </div>
         {isMe ? (
           <Link href="/configuracoes" className={buttonVariants({ variant: "secondary" })}>

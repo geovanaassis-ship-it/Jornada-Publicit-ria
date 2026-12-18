@@ -2,7 +2,9 @@ import "server-only";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { finishedLate } from "@/features/insights/model";
-import { EMPTY_STATS, type MemberStats } from "./model";
+import { listDeliverables } from "@/features/academic/queries";
+import { journeyProgress } from "@/features/journey/progress";
+import { EMPTY_STATS, earnedBadges, type Badge, type MemberStats } from "./model";
 
 export type Balance = { profile_id: string; xp: number; coins: number; coins_earned: number; coins_spent: number; vouchers_left: number };
 
@@ -69,4 +71,18 @@ export const listMemberStats = cache(async (): Promise<Map<string, MemberStats>>
   for (const v of votes.data ?? []) if (author.get(v.idea_id) !== v.profile_id) get(v.profile_id).votes++;
   for (const d of deposits.data ?? []) get(d.profile_id).deposited += Number(d.amount);
   return stats;
+});
+
+/** Insígnias conquistadas por integrante, das mais raras às mais comuns. Todo mundo vê as de todo mundo. */
+export const listBadgesByMember = cache(async (): Promise<(profileId: string) => Badge[]> => {
+  const [stats, deliverables] = await Promise.all([listMemberStats(), listDeliverables()]);
+  const journey = journeyProgress(deliverables);
+  const team = {
+    regionsConquered: journey.regions.filter((r) => r.state === "conquistada" && r.total > 0).length,
+    finished: journey.finished,
+  };
+  const of = (m: MemberStats) => earnedBadges(m, team).map(({ id, name, tier, icon }) => ({ id, name, tier, icon }));
+  const byMember = new Map([...stats].map(([id, m]) => [id, of(m)]));
+  const teamOnly = of(EMPTY_STATS);
+  return (profileId) => byMember.get(profileId) ?? teamOnly;
 });

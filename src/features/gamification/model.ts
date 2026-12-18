@@ -92,6 +92,17 @@ export function achievementsFor(m: MemberStats, t: TeamStats) {
 
 export type EarnedAchievement = ReturnType<typeof achievementsFor>[number];
 
+const TIER_RANK: Record<BadgeTier, number> = { lendaria: 0, ouro: 1, prata: 2, bronze: 3 };
+
+/** Só as insígnias conquistadas, das mais raras para as mais comuns (a ordem do catálogo desempata). */
+export function earnedBadges(m: MemberStats, t: TeamStats) {
+  return achievementsFor(m, t)
+    .filter((a) => a.done)
+    .sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier]);
+}
+
+export type Badge = Pick<EarnedAchievement, "id" | "name" | "tier" | "icon">;
+
 /** Junta os ganhos (rewards) de cada integrante por motivo. */
 export function countByReason(rows: { profile_id: string; reason: string }[]) {
   const out = new Map<string, Record<RewardReason, number>>();
