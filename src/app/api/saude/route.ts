@@ -7,7 +7,7 @@ const TABLES = [
   "profiles", "activity_log", "missions", "mission_collaborators", "mission_comments", "member_workload",
   "subjects", "deliverables", "guidance_sessions", "guidance_items", "library_links",
   "notifications", "rewards", "shop_items", "purchases", "member_balance",
-  "finance_settings", "finance_deposits", "finance_expenses",
+  "finance_settings", "finance_deposits", "finance_expenses", "ideas", "idea_votes",
 ];
 
 export async function GET() {
