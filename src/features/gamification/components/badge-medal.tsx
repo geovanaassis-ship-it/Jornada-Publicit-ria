@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { BadgeIcon, BadgeTier } from "../model";
+import { TIER_LABELS, type BadgeIcon, type BadgeTier } from "../model";
 
 const ICONS: Record<BadgeIcon, LucideIcon> = {
   flag: Flag,
@@ -31,7 +31,7 @@ const ICONS: Record<BadgeIcon, LucideIcon> = {
   cap: GraduationCap,
 };
 
-export const TIER_LABELS: Record<BadgeTier, string> = { bronze: "Bronze", prata: "Prata", ouro: "Ouro", lendaria: "Lendária" };
+export { TIER_LABELS };
 
 const TIERS: Record<BadgeTier, { rim: string; face: string; ribbon: [string, string] }> = {
   bronze: { rim: "#A86A35", face: "#E3A66B", ribbon: ["#2E6F8E", "#24597A"] },

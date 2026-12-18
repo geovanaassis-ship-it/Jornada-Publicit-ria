@@ -81,7 +81,7 @@ export const listBadgesByMember = cache(async (): Promise<(profileId: string) =>
     regionsConquered: journey.regions.filter((r) => r.state === "conquistada" && r.total > 0).length,
     finished: journey.finished,
   };
-  const of = (m: MemberStats) => earnedBadges(m, team).map(({ id, name, tier, icon }) => ({ id, name, tier, icon }));
+  const of = (m: MemberStats) => earnedBadges(m, team).map(({ id, name, description, tier, icon }) => ({ id, name, description, tier, icon }));
   const byMember = new Map([...stats].map(([id, m]) => [id, of(m)]));
   const teamOnly = of(EMPTY_STATS);
   return (profileId) => byMember.get(profileId) ?? teamOnly;

@@ -52,10 +52,11 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 | `20261218000015_circus_cosmos.sql` | Coleção circo, cosmos e heroínas (21 itens novos na loja) |
 | `20261218000016_christmas.sql` | Coleção de Natal grátis até 05/01/2027 |
 | `20261218000017_christmas_notice.sql` | Aviso da coleção de Natal para a equipe (site e e-mail) |
+| `20261218000018_badge_awards.sql` | Aviso de insígnia nova (para quem ganhou; ouro e lendária também para a equipe) |
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 
-As **insígnias** (25 medalhas de bronze, prata, ouro e lendária, em Jornada e no perfil) são calculadas a partir do que já está no banco: não precisam de SQL novo.
+As **insígnias** (25 medalhas de bronze, prata, ouro e lendária, em Jornada e no perfil) são calculadas a partir do que já está no banco e aparecem ao lado do avatar de cada integrante. O SQL 018 liga o aviso de insígnia nova; as que cada um já tinha antes dele entram sem aviso.
 
 A biblioteca guarda **links** (Drive, Canva, Figma, artigos), não arquivos enviados ao site.
 

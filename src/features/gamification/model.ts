@@ -101,7 +101,12 @@ export function earnedBadges(m: MemberStats, t: TeamStats) {
     .sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier]);
 }
 
-export type Badge = Pick<EarnedAchievement, "id" | "name" | "tier" | "icon">;
+export type Badge = Pick<EarnedAchievement, "id" | "name" | "description" | "tier" | "icon">;
+
+export const TIER_LABELS: Record<BadgeTier, string> = { bronze: "Bronze", prata: "Prata", ouro: "Ouro", lendaria: "Lendária" };
+
+/** Insígnias que a equipe toda ganha junto (não são anunciadas como conquista de uma pessoa). */
+export const TEAM_BADGES = new Set(["primeira-ilha", "formatura"]);
 
 /** Junta os ganhos (rewards) de cada integrante por motivo. */
 export function countByReason(rows: { profile_id: string; reason: string }[]) {

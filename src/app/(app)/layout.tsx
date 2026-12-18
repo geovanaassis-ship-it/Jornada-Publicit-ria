@@ -5,6 +5,7 @@ import { MobileHeader } from "@/components/layout/mobile-header";
 import { missingMigrations } from "@/lib/schema-check";
 import { countUnread } from "@/features/notifications/queries";
 import { listBadgesByMember } from "@/features/gamification/queries";
+import { scheduleBadgeAwards } from "@/features/gamification/badge-awards";
 import type { Badge } from "@/features/gamification/model";
 
 type Person = { id: string; nickname: string; full_name: string; avatar: CrewMember["avatar"] };
@@ -23,6 +24,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const [members, missing, unread, badgesOf] = await Promise.all([listMembers(), missingMigrations(), countUnread(), badgesLookup()]);
   const toCrew = (p: Person): CrewMember => ({ id: p.id, nickname: p.nickname, full_name: p.full_name, avatar: p.avatar, badges: badgesOf(p.id) });
   const crew = members.map(toCrew);
+  scheduleBadgeAwards(crew);
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
