@@ -4,6 +4,9 @@
 export const ITEM_SLOTS = ["hair", "hat", "glasses", "top", "bottom", "shoes", "accessory", "back"] as const;
 export type ItemSlot = (typeof ITEM_SLOTS)[number];
 
+/** Lugares que o vale-roupa cobre (roupas, calçados e acessórios). */
+export const VOUCHER_SLOTS: readonly ItemSlot[] = ["top", "bottom", "shoes", "accessory", "hat", "glasses"];
+
 export const SLOT_LABELS: Record<ItemSlot, string> = {
   hair: "Penteados",
   hat: "Cabeça",

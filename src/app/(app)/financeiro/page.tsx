@@ -60,7 +60,7 @@ export default async function FinancePage() {
 
   return (
     <>
-      <PageHeader title="Financeiro" description={`Arrecadação e gastos do grupo, de ${period}. Todos veem e registram; nada é apagado.`}>
+      <PageHeader title="Financeiro" description={`Arrecadação e gastos do grupo, de ${period}. Todos veem e registram; nada é apagado. Cada R$ 10 depositados viram 1 moeda na loja, e a cada R$ 100 você ganha um vale-roupa.`}>
         <div className="flex flex-wrap gap-2">
           <NewDepositDialog members={opts} months={s.months} defaults={{ member: me.id, month: defaultMonth, today }} />
           <NewExpenseDialog members={opts} today={today} />

@@ -48,6 +48,7 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 | `20261218000011_deposit_reminder_dec30.sql` | Lembrete extra do depósito em 30/12/2026 |
 | `20261218000012_idea_reward.sql` | Ideia aprovada rende 3 moedas e 10 XP para quem teve a ideia |
 | `20261218000013_closet.sql` | Guarda-roupa na loja: penteados, roupas, calçados e acessórios |
+| `20261218000014_deposit_rewards.sql` | Depósito rende moedas (1 a cada R$ 10) e um vale-roupa a cada R$ 100, com aviso de parabéns |
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 

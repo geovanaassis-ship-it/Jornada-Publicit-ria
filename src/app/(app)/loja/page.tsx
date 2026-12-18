@@ -12,7 +12,9 @@ export default async function ShopPage() {
   const me = await requireMember();
   await connection();
   const [balances, purchases] = await Promise.all([listBalances(), listPurchases()]);
-  const coins = balances.find((b) => b.profile_id === me.id)?.coins ?? 0;
+  const mine = balances.find((b) => b.profile_id === me.id);
+  const coins = mine?.coins ?? 0;
+  const vouchers = mine?.vouchers_left ?? 0;
   const owned = purchases
     .filter((p) => p.profile_id === me.id)
     .map((p) => itemById(p.item_id)?.id)
@@ -22,9 +24,9 @@ export default async function ShopPage() {
     <>
       <PageHeader
         title="Loja"
-        description="Moedas vêm de missões concluídas (mais para as maiores), da ajuda em missões de colegas e de cada entrega da equipe. Compre itens para o seu avatar."
+        description="Moedas vêm de missões concluídas, da ajuda a colegas, das entregas da equipe, das ideias aprovadas e dos depósitos na caixinha (1 moeda a cada R$ 10). A cada R$ 100 depositados você ganha um vale-roupa para pegar uma roupa, um calçado ou um acessório de graça."
       />
-      <Shop avatar={me.avatar} coins={coins} owned={owned} />
+      <Shop avatar={me.avatar} coins={coins} vouchers={vouchers} owned={owned} />
     </>
   );
 }

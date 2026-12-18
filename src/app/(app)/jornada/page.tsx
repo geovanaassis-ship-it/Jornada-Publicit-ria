@@ -52,7 +52,7 @@ export default async function JourneyPage() {
     <>
       <PageHeader
         title="Jornada"
-        description="O mapa anda quando a equipe entrega os trabalhos das disciplinas. XP e moedas vêm das missões e das ideias aprovadas no Brainstorm, e servem para a loja de itens."
+        description="O mapa anda quando a equipe entrega os trabalhos das disciplinas. XP e moedas vêm das missões, das ideias aprovadas no Brainstorm e dos depósitos na caixinha, e servem para a loja de itens."
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">

@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { finishedLate } from "@/features/insights/model";
 import type { MemberStats } from "./model";
 
-export type Balance = { profile_id: string; xp: number; coins: number; coins_earned: number; coins_spent: number };
+export type Balance = { profile_id: string; xp: number; coins: number; coins_earned: number; coins_spent: number; vouchers_left: number };
 
 function fail(where: string, error: { code?: string; message?: string }): never {
   console.error(`[gamification] ${where}:`, error.code, error.message);
@@ -13,9 +13,10 @@ function fail(where: string, error: { code?: string; message?: string }): never 
 
 export const listBalances = cache(async (): Promise<Balance[]> => {
   const supabase = await createClient();
-  const { data, error } = await supabase.from("member_balance").select("profile_id, xp, coins, coins_earned, coins_spent");
+  // "*" para funcionar antes e depois do SQL 014 (que traz os vales-roupa).
+  const { data, error } = await supabase.from("member_balance").select("*");
   if (error) fail("saldos", error);
-  return data ?? [];
+  return (data ?? []).map((b) => ({ ...b, vouchers_left: b.vouchers_left ?? 0 }));
 });
 
 export const listPurchases = cache(async (): Promise<{ profile_id: string; item_id: string }[]> => {

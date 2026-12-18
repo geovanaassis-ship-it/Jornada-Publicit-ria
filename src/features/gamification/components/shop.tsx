@@ -2,14 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { Coins, Check } from "lucide-react";
+import { Coins, Check, Ticket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
 import type { AvatarAppearance } from "@/components/avatar/appearance";
-import { ITEM_SLOTS, SHOP_ITEMS, SLOT_LABELS, type ShopItemId } from "@/components/avatar/items";
+import { ITEM_SLOTS, SHOP_ITEMS, SLOT_LABELS, VOUCHER_SLOTS, type ShopItemId } from "@/components/avatar/items";
 import { cn } from "@/lib/utils";
 import type { ActionState } from "@/lib/types";
-import { buyItem, equipItem } from "../actions";
+import { buyItem, equipItem, redeemVoucher } from "../actions";
 
 function form(entries: Record<string, string>) {
   const fd = new FormData();
@@ -17,7 +17,7 @@ function form(entries: Record<string, string>) {
   return fd;
 }
 
-export function Shop({ avatar, coins, owned }: { avatar: AvatarAppearance; coins: number; owned: ShopItemId[] }) {
+export function Shop({ avatar, coins, vouchers, owned }: { avatar: AvatarAppearance; coins: number; vouchers: number; owned: ShopItemId[] }) {
   const [preview, setPreview] = useState<ShopItemId | null>(null);
   const [pending, start] = useTransition();
   const ownedSet = new Set(owned);
@@ -51,6 +51,12 @@ export function Shop({ avatar, coins, owned }: { avatar: AvatarAppearance; coins
             <Coins aria-hidden className="size-6 text-buoy" /> {coins}
           </p>
           <p className="text-xs text-ink-soft">moedas para gastar</p>
+          {vouchers > 0 ? (
+            <p className="mt-3 flex items-center justify-center gap-2 rounded-chip bg-buoy/25 px-3 py-2 text-sm font-bold">
+              <Ticket aria-hidden className="size-4" />
+              {vouchers === 1 ? "1 vale-roupa para usar" : `${vouchers} vales-roupa para usar`}
+            </p>
+          ) : null}
         </div>
       </aside>
 
@@ -98,6 +104,14 @@ export function Shop({ avatar, coins, owned }: { avatar: AvatarAppearance; coins
                         onClick={() => run(() => equipItem({ ok: false }, form({ slot, item: wearing ? "" : item.id })))}
                       >
                         {wearing ? "Tirar" : (<><Check aria-hidden /> Usar</>)}
+                      </Button>
+                    ) : vouchers > 0 && VOUCHER_SLOTS.includes(slot) ? (
+                      <Button
+                        size="sm"
+                        disabled={pending}
+                        onClick={() => run(() => redeemVoucher({ ok: false }, form({ item: item.id })))}
+                      >
+                        <Ticket aria-hidden /> Usar vale
                       </Button>
                     ) : (
                       <Button
