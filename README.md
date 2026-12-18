@@ -44,6 +44,7 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 | `20261211000007_more_shop_items.sql` | Mais 6 itens na loja (gorro, tiara, fones, óculos de coração, prancha, asas) |
 | `20261214000008_finance.sql` | Financeiro: depósitos, gastos e meta do grupo |
 | `20261218000009_brainstorm.sql` | Brainstorm: nuvem de ideias com nota de viabilidade |
+| `20261218000010_deposit_reminder.sql` | Lembrete do depósito do mês (dias 1 e 10, só para quem não registrou) |
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 

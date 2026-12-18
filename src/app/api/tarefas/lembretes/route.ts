@@ -23,7 +23,13 @@ export async function GET(request: Request) {
     console.error("[lembretes]", error.code, error.message);
     return Response.json({ ok: false }, { status: 500 });
   }
+  // Lembrete do depósito do mês (dias 1 e 10). Se o SQL 010 ainda não foi
+  // rodado, a função não existe: os outros lembretes seguem normalmente.
+  const { data: deposits, error: depositError } = await admin.rpc("create_deposit_reminders");
+  if (depositError && depositError.code !== "PGRST202") {
+    console.error("[lembretes] depósito:", depositError.code, depositError.message);
+  }
   const emails = await deliverPendingEmails();
-  console.log("[lembretes] avisos criados:", created, "e-mails:", emails);
-  return Response.json({ ok: true, created, emails }, { headers: { "Cache-Control": "no-store" } });
+  console.log("[lembretes] avisos criados:", created, "depósito:", deposits ?? 0, "e-mails:", emails);
+  return Response.json({ ok: true, created, deposits: deposits ?? 0, emails }, { headers: { "Cache-Control": "no-store" } });
 }

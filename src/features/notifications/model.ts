@@ -6,7 +6,8 @@ export type NotificationKind =
   | "prazo_missao"
   | "missao_atrasada"
   | "prazo_entregavel"
-  | "orientacao_amanha";
+  | "orientacao_amanha"
+  | "deposito_mes";
 
 export type EmailStatus = "pendente" | "enviando" | "enviado" | "falhou" | "sem_configuracao" | "desligado";
 
@@ -23,7 +24,7 @@ export type AppNotification = {
 
 /** Avisos de prazo aparecem com destaque. */
 export function isReminder(kind: NotificationKind) {
-  return kind === "prazo_missao" || kind === "missao_atrasada" || kind === "prazo_entregavel" || kind === "orientacao_amanha";
+  return kind === "prazo_missao" || kind === "missao_atrasada" || kind === "prazo_entregavel" || kind === "orientacao_amanha" || kind === "deposito_mes";
 }
 
 /** Só caminhos internos do site (nunca um endereço externo). */
