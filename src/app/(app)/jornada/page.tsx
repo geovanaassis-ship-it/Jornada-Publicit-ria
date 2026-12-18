@@ -43,7 +43,7 @@ export default async function JourneyPage() {
   const mine = balanceOf.get(me.id) ?? { xp: 0, coins: 0 };
   const teamXp = members.reduce((sum, m) => sum + (balanceOf.get(m.id)?.xp ?? 0), 0);
   const team = { regionsConquered: journey.regions.filter((r) => r.state === "conquistada" && r.total > 0).length, finished: journey.finished };
-  const achievements = achievementsFor(stats.get(me.id) ?? { completed: 0, helped: 0, comments: 0, onTime: 0, purchases: 0 }, team);
+  const achievements = achievementsFor(stats.get(me.id) ?? { completed: 0, helped: 0, comments: 0, ideas: 0, onTime: 0, purchases: 0 }, team);
   const currentRegion = journey.regions[journey.current - 1];
   const byRegion = Map.groupBy(deliverables.filter((d) => d.region !== null), (d) => d.region as number);
   const noRegion = deliverables.filter((d) => d.region === null).length;
@@ -52,7 +52,7 @@ export default async function JourneyPage() {
     <>
       <PageHeader
         title="Jornada"
-        description="O mapa anda quando a equipe entrega os trabalhos das disciplinas. XP e moedas vêm das missões e servem para a loja de itens."
+        description="O mapa anda quando a equipe entrega os trabalhos das disciplinas. XP e moedas vêm das missões e das ideias aprovadas no Brainstorm, e servem para a loja de itens."
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">

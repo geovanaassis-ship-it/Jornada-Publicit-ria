@@ -34,7 +34,7 @@ export default async function MemberPage({ params }: PageProps<"/equipe/[nicknam
   ]);
   const xp = balances.find((b) => b.profile_id === member.id)?.xp ?? 0;
   const journey = journeyProgress(deliverables);
-  const earned = achievementsFor(stats.get(member.id) ?? { completed: 0, helped: 0, comments: 0, onTime: 0, purchases: 0 }, {
+  const earned = achievementsFor(stats.get(member.id) ?? { completed: 0, helped: 0, comments: 0, ideas: 0, onTime: 0, purchases: 0 }, {
     regionsConquered: journey.regions.filter((r) => r.state === "conquistada" && r.total > 0).length,
     finished: journey.finished,
   }).filter((a) => a.done);

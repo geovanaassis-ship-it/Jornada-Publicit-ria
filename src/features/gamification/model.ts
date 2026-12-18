@@ -14,12 +14,13 @@ export function levelFor(xp: number): { level: number; current: number; next: nu
   return { level, current, next, progress: Math.min(1, Math.max(0, (xp - current) / (next - current))) };
 }
 
-export type RewardReason = "missao_concluida" | "missao_ajuda" | "entrega" | "comentario";
+export type RewardReason = "missao_concluida" | "missao_ajuda" | "entrega" | "comentario" | "ideia_aprovada";
 
 export type MemberStats = {
   completed: number;
   helped: number;
   comments: number;
+  ideas: number;
   onTime: number;
   purchases: number;
 };
@@ -39,6 +40,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "mao-na-massa", name: "Mão na massa", description: "Concluir 10 missões", goal: 10, value: (m) => m.completed },
   { id: "mao-amiga", name: "Mão amiga", description: "Ajudar em 5 missões de colegas", goal: 5, value: (m) => m.helped },
   { id: "boa-conversa", name: "Boa conversa", description: "Escrever 20 comentários nas missões", goal: 20, value: (m) => m.comments },
+  { id: "boa-ideia", name: "Boa ideia", description: "Ter 3 ideias aprovadas no Brainstorm", goal: 3, value: (m) => m.ideas },
   { id: "pontual", name: "Pontual", description: "Concluir 5 missões dentro do prazo", goal: 5, value: (m) => m.onTime },
   { id: "colecionador", name: "Colecionador", description: "Ter 3 itens da loja", goal: 3, value: (m) => m.purchases },
   { id: "primeira-ilha", name: "Terra à vista", description: "A equipe conquistar a primeira ilha", goal: 1, value: (_m, t) => t.regionsConquered },
@@ -56,7 +58,7 @@ export function achievementsFor(m: MemberStats, t: TeamStats) {
 export function countByReason(rows: { profile_id: string; reason: string }[]) {
   const out = new Map<string, Record<RewardReason, number>>();
   for (const r of rows) {
-    const entry = out.get(r.profile_id) ?? { missao_concluida: 0, missao_ajuda: 0, entrega: 0, comentario: 0 };
+    const entry = out.get(r.profile_id) ?? { missao_concluida: 0, missao_ajuda: 0, entrega: 0, comentario: 0, ideia_aprovada: 0 };
     if (r.reason in entry) entry[r.reason as RewardReason]++;
     out.set(r.profile_id, entry);
   }

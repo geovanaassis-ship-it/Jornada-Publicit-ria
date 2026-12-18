@@ -18,7 +18,7 @@ export default async function BrainstormPage() {
     <>
       <PageHeader
         title="Brainstorm"
-        description="Joguem ideias sem filtro. Depois cada um dá uma nota de viabilidade de 1 a 5: as mais viáveis crescem na nuvem. As boas viram missão com um toque."
+        description="Joguem ideias sem filtro. Depois cada um dá uma nota de viabilidade de 1 a 5: as mais viáveis crescem na nuvem. As boas viram missão com um toque, e ideia aprovada por um colega rende 3 moedas para quem teve."
       />
       {data ? (
         <IdeaCloud

@@ -59,9 +59,9 @@ describe("níveis", () => {
 
 describe("conquistas", () => {
   it("marca o que foi alcançado e limita o progresso à meta", () => {
-    const list = achievementsFor({ completed: 12, helped: 2, comments: 0, onTime: 5, purchases: 3 }, { regionsConquered: 0, finished: false });
+    const list = achievementsFor({ completed: 12, helped: 2, comments: 0, ideas: 3, onTime: 5, purchases: 3 }, { regionsConquered: 0, finished: false });
     const done = Object.fromEntries(list.map((a) => [a.id, a.done]));
-    expect(done).toMatchObject({ "primeiros-passos": true, "mao-na-massa": true, "mao-amiga": false, pontual: true, colecionador: true, "primeira-ilha": false, formatura: false });
+    expect(done).toMatchObject({ "primeiros-passos": true, "mao-na-massa": true, "mao-amiga": false, "boa-ideia": true, pontual: true, colecionador: true, "primeira-ilha": false, formatura: false });
     expect(list.find((a) => a.id === "mao-na-massa")?.value).toBe(10);
   });
 

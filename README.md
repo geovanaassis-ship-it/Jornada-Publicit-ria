@@ -46,6 +46,7 @@ Cada fase nova traz um arquivo novo nessa pasta. Rode só os que ainda não rodo
 | `20261218000009_brainstorm.sql` | Brainstorm: nuvem de ideias com nota de viabilidade |
 | `20261218000010_deposit_reminder.sql` | Lembrete do depósito do mês (dias 1 e 10, só para quem não registrou) |
 | `20261218000011_deposit_reminder_dec30.sql` | Lembrete extra do depósito em 30/12/2026 |
+| `20261218000012_idea_reward.sql` | Ideia aprovada rende 3 moedas e 10 XP para quem teve a ideia |
 
 Para conferir se o banco está em dia, abra `/api/saude` no site: cada tabela aparece como `true` quando existe.
 

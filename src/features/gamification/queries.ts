@@ -39,13 +39,14 @@ export const listMemberStats = cache(async (): Promise<Map<string, MemberStats>>
   const stats = new Map<string, MemberStats>();
   const get = (id: string) => {
     let s = stats.get(id);
-    if (!s) stats.set(id, (s = { completed: 0, helped: 0, comments: 0, onTime: 0, purchases: 0 }));
+    if (!s) stats.set(id, (s = { completed: 0, helped: 0, comments: 0, ideas: 0, onTime: 0, purchases: 0 }));
     return s;
   };
   for (const r of rewards.data ?? []) {
     if (r.reason === "missao_concluida") get(r.profile_id).completed++;
     else if (r.reason === "missao_ajuda") get(r.profile_id).helped++;
     else if (r.reason === "comentario") get(r.profile_id).comments++;
+    else if (r.reason === "ideia_aprovada") get(r.profile_id).ideas++;
   }
   for (const p of purchases) get(p.profile_id).purchases++;
   for (const m of missions.data ?? []) {
