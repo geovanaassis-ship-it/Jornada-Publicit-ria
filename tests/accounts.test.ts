@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { changePasswordSchema, loginSchema, newMemberSchema, passwordSchema, setupSchema } from "@/features/accounts/schemas";
 import { generateTempPassword } from "@/features/accounts/temp-password";
-import { DEFAULT_APPEARANCE, normalizeAppearance } from "@/components/avatar/appearance";
+import { DEFAULT_APPEARANCE, NO_ITEMS, normalizeAppearance } from "@/components/avatar/appearance";
 
 describe("nickname", () => {
   it("normaliza para minúsculas e remove espaços", () => {
@@ -40,7 +40,7 @@ describe("aparência do avatar", () => {
   });
   it("mantém valores válidos", () => {
     expect(normalizeAppearance({ skin: 3, hairStyle: "coque", hairColor: 0, outfit: 5 }))
-      .toEqual({ skin: 3, hairStyle: "coque", hairColor: 0, outfit: 5, hat: null, glasses: null, back: null });
+      .toEqual({ skin: 3, hairStyle: "coque", hairColor: 0, outfit: 5, ...NO_ITEMS });
   });
   it("aceita item da loja só no lugar certo", () => {
     const a = normalizeAppearance({ skin: 0, hairStyle: "coque", hairColor: 0, outfit: 0, hat: "capelo", glasses: "mochila", back: "inventado" });

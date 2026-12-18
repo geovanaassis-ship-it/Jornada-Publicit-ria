@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JourneyMap } from "@/components/art/journey-map";
 import { CompassMark } from "@/components/art/compass-mark";
 import { ExplorerAvatar } from "@/components/avatar/explorer-avatar";
-import { HAIR_STYLES, type AvatarAppearance } from "@/components/avatar/appearance";
+import { HAIR_STYLES, NO_ITEMS, type AvatarAppearance } from "@/components/avatar/appearance";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/ui/field";
@@ -23,9 +23,7 @@ const SAMPLES: AvatarAppearance[] = HAIR_STYLES.map((hairStyle, i) => ({
   skin: [0, 2, 4, 1, 3, 2][i],
   hairColor: [3, 0, 1, 5, 4, 2][i],
   outfit: [0, 1, 2, 3, 4, 5][i],
-  hat: null,
-  glasses: null,
-  back: null,
+  ...NO_ITEMS,
 }));
 
 export default function StyleBoardPage() {

@@ -1,5 +1,6 @@
 "use server";
 
+import { ITEM_SLOTS } from "@/components/avatar/items";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
@@ -55,7 +56,7 @@ export async function updateAvatar(_prev: ActionState, formData: FormData): Prom
 
   const supabase = await createClient();
   // Mantém os itens da loja que a pessoa já está usando.
-  const avatar = { ...parsed.data, hat: me.avatar.hat, glasses: me.avatar.glasses, back: me.avatar.back };
+  const avatar = { ...parsed.data, ...Object.fromEntries(ITEM_SLOTS.map((slot) => [slot, me.avatar[slot]])) };
   const { error } = await supabase.from("profiles").update({ avatar }).eq("id", me.id);
   if (error) return { ok: false, message: friendlyDbError(error) };
 

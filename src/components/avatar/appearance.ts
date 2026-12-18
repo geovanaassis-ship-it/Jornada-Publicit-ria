@@ -1,7 +1,7 @@
 // Aparência base do avatar explorador. Guardada em profiles.avatar (jsonb).
-// Itens da loja (chapéu, óculos, costas) ficam em hat/glasses/back.
+// Itens da loja ficam um por lugar (hair, hat, glasses, top, bottom, shoes, accessory, back).
 
-import { validItemFor, type ShopItemId } from "./items";
+import { ITEM_SLOTS, validItemFor, type ItemSlot, type ShopItemId } from "./items";
 
 export const SKIN_TONES = ["#F6D7C3", "#EBBE9B", "#CC9470", "#9C6644", "#6B4430"] as const;
 export const HAIR_COLORS = ["#2B1D16", "#5A3825", "#A0522D", "#D9A441", "#C9C2BA", "#2E6F8E", "#1F1612"] as const;
@@ -27,19 +27,25 @@ export type AvatarAppearance = {
   hairStyle: HairStyle;
   hairColor: number;
   outfit: number;
+  hair: ShopItemId | null;
   hat: ShopItemId | null;
   glasses: ShopItemId | null;
+  top: ShopItemId | null;
+  bottom: ShopItemId | null;
+  shoes: ShopItemId | null;
+  accessory: ShopItemId | null;
   back: ShopItemId | null;
 };
+
+/** Avatar sem nenhum item da loja. */
+export const NO_ITEMS = Object.fromEntries(ITEM_SLOTS.map((slot) => [slot, null])) as Record<ItemSlot, null>;
 
 export const DEFAULT_APPEARANCE: AvatarAppearance = {
   skin: 1,
   hairStyle: "curto",
   hairColor: 1,
   outfit: 0,
-  hat: null,
-  glasses: null,
-  back: null,
+  ...NO_ITEMS,
 };
 
 function index(value: unknown, length: number, fallback: number): number {
@@ -58,8 +64,6 @@ export function normalizeAppearance(raw: unknown): AvatarAppearance {
       : DEFAULT_APPEARANCE.hairStyle,
     hairColor: index(obj.hairColor, HAIR_COLORS.length, DEFAULT_APPEARANCE.hairColor),
     outfit: index(obj.outfit, OUTFIT_COLORS.length, DEFAULT_APPEARANCE.outfit),
-    hat: validItemFor("hat", obj.hat),
-    glasses: validItemFor("glasses", obj.glasses),
-    back: validItemFor("back", obj.back),
+    ...(Object.fromEntries(ITEM_SLOTS.map((slot) => [slot, validItemFor(slot, obj[slot])])) as Record<ItemSlot, ShopItemId | null>),
   };
 }

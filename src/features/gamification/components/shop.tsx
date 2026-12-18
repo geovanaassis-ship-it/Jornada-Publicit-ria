@@ -78,7 +78,11 @@ export function Shop({ avatar, coins, owned }: { avatar: AvatarAppearance; coins
                       aria-label={`Provar ${item.name}`}
                       className="shrink-0 rounded-chip bg-paper p-1"
                     >
-                      <ExplorerAvatar appearance={{ ...avatar, [slot]: item.id }} size={56} />
+                      {slot === "bottom" || slot === "shoes" ? (
+                        <ExplorerAvatar appearance={{ ...avatar, [slot]: item.id }} size={56} variant="full" />
+                      ) : (
+                        <ExplorerAvatar appearance={{ ...avatar, [slot]: item.id }} size={56} />
+                      )}
                     </button>
                     <div className="min-w-0 flex-1">
                       <p className="font-bold leading-tight">{item.name}</p>

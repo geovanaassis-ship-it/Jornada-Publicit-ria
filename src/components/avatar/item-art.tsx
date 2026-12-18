@@ -1,5 +1,6 @@
 // Desenho dos itens da loja, no mesmo traço do avatar (cabeça em 80,70).
 import type { ShopItemId } from "./items";
+import { starPath } from "./outfit-art";
 
 const INK = "#24384A";
 const LINE = 2.4;
@@ -104,6 +105,56 @@ export function HatArt({ id }: { id: ShopItemId | null }) {
           <circle cx="123" cy="76" r="3" fill="#F2B33D" />
         </g>
       );
+    case "gorro_croche":
+      return (
+        <g>
+          <path d="M44 40 L48 18 L62 30 Z M116 40 L112 18 L98 30 Z" fill="#2B2A3F" {...stroke} />
+          <path d="M42 60 C40 34 58 24 80 24 C102 24 120 34 118 60 Z" fill="#2B2A3F" {...stroke} />
+          {[32, 40, 48].map((y) => (
+            <path key={y} d={`M${44 - (y - 32) / 6} ${y + 2} Q80 ${y - 6} ${116 + (y - 32) / 6} ${y + 2}`} fill="none" stroke="#6E9BD1" strokeWidth="3.4" />
+          ))}
+          <rect x="38" y="53" width="84" height="10" rx="5" fill="#6E9BD1" {...stroke} />
+          <path d="M42 62 L36 92 M118 62 L124 92" stroke={INK} strokeWidth="1.4" />
+          <path d={starPath(36, 96, 7)} fill="#6E9BD1" {...stroke} strokeWidth="1.6" />
+          <path d={starPath(124, 96, 7)} fill="#6E9BD1" {...stroke} strokeWidth="1.6" />
+        </g>
+      );
+    case "chapeu_patinho":
+      return (
+        <g>
+          <path d="M48 52 C47 30 62 22 80 22 C98 22 113 30 112 52 Z" fill="#F6D36B" {...stroke} />
+          <path d="M34 58 Q80 42 126 58 L122 66 Q80 52 38 66 Z" fill="#F2C24D" {...stroke} />
+          <circle cx="80" cy="38" r="7" fill="#FFE08A" {...stroke} strokeWidth="1.6" />
+          <circle cx="77.6" cy="37" r="0.9" fill={INK} />
+          <circle cx="82.4" cy="37" r="0.9" fill={INK} />
+          <ellipse cx="80" cy="40.6" rx="2.8" ry="1.4" fill="#E08A3C" />
+        </g>
+      );
+    case "boina":
+      return (
+        <g transform="rotate(-10 80 40)">
+          <ellipse cx="82" cy="40" rx="42" ry="15" fill="#B98B5E" {...stroke} />
+          <path d="M46 46 Q82 58 118 46" fill="none" stroke="#9C7149" strokeWidth="2.4" />
+          <path d="M82 25 L82 20" stroke={INK} strokeWidth="3" />
+          <rect x="94" y="34" width="8" height="7" rx="1.4" fill="#F4EDE2" stroke={INK} strokeWidth="1.2" />
+        </g>
+      );
+    case "faixa_cabelo":
+      return (
+        <g fill="none" strokeLinecap="round">
+          <path d="M40 60 Q42 26 80 24 Q118 26 120 60" stroke={INK} strokeWidth="9.4" />
+          <path d="M40 60 Q42 26 80 24 Q118 26 120 60" stroke="#BFE6DA" strokeWidth="6" />
+        </g>
+      );
+    case "flor_cabelo":
+      return (
+        <g>
+          {[0, 72, 144, 216, 288].map((a) => (
+            <ellipse key={a} cx={110 + 7 * Math.cos((a * Math.PI) / 180)} cy={44 + 7 * Math.sin((a * Math.PI) / 180)} rx="7" ry="5" fill="#F48FB1" stroke={INK} strokeWidth="1.4" transform={`rotate(${a} ${110 + 7 * Math.cos((a * Math.PI) / 180)} ${44 + 7 * Math.sin((a * Math.PI) / 180)})`} />
+          ))}
+          <circle cx="110" cy="44" r="3.6" fill="#F2B33D" stroke={INK} strokeWidth="1.2" />
+        </g>
+      );
     default:
       return null;
   }
@@ -142,6 +193,25 @@ export function GlassesArt({ id }: { id: ShopItemId | null }) {
         </g>
       );
     }
+    case "oculos_gatinho":
+      return (
+        <g {...stroke}>
+          <path d="M46 70 C56 72 68 73 77 74 L76 82 C73 89 60 89 56 84 C53 80 50 75 46 70 Z" fill="#5A3825" />
+          <path d="M114 70 C104 72 92 73 83 74 L84 82 C87 89 100 89 104 84 C107 80 110 75 114 70 Z" fill="#5A3825" />
+          <path d="M57 77 C61 76 68 77 73 78 L72 83 C69 86 62 86 59 83 Z M103 77 C99 76 92 77 87 78 L88 83 C91 86 98 86 101 83 Z" fill="#7A5238" stroke="none" />
+          <path d="M77 75 Q80 73 83 75" fill="none" />
+          <circle cx="50" cy="72" r="1.2" fill="#D9A441" stroke="none" />
+          <circle cx="110" cy="72" r="1.2" fill="#D9A441" stroke="none" />
+        </g>
+      );
+    case "oculos_futurista":
+      return (
+        <g {...stroke}>
+          <path d="M44 72 Q80 66 116 72 L113 82 Q100 90 86 84 L80 80 L74 84 Q60 90 47 82 Z" fill="#1E1E24" />
+          <path d="M50 71 L62 64 L60 70 M110 71 L98 64 L100 70" fill="#C9C2BA" strokeWidth="1.4" />
+          <path d="M54 76 L66 76 M94 76 L106 76" stroke="#fff" strokeOpacity="0.45" strokeWidth="2" />
+        </g>
+      );
     default:
       return null;
   }

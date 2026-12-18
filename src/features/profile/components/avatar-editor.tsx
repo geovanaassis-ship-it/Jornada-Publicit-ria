@@ -110,17 +110,22 @@ export function AvatarEditor({ initial }: { initial: AvatarAppearance }) {
                   className="peer sr-only"
                 />
                 <span className="grid justify-items-center gap-1 rounded-panel border-2 border-line bg-surface p-2 text-xs font-bold peer-checked:border-ink peer-checked:bg-buoy/25 peer-focus-visible:outline-3 peer-focus-visible:outline-buoy">
-                  <ExplorerAvatar appearance={{ ...look, hairStyle: style }} size={52} title="" />
+                  <ExplorerAvatar appearance={{ ...look, hair: null, hairStyle: style }} size={52} title="" />
                   {HAIR_STYLE_LABELS[style]}
                 </span>
               </label>
             ))}
           </div>
+          {look.hair ? (
+            <p className="mt-2 text-sm text-ink-soft">
+              Você está usando um penteado da loja. Para voltar a um destes, tire o penteado na Loja.
+            </p>
+          ) : null}
         </fieldset>
         <Swatches legend="Tom de pele" name="skin" colors={SKIN_TONES} value={look.skin} onChange={(skin) => setLook({ ...look, skin })} />
         <Swatches legend="Cor do cabelo" name="hairColor" colors={HAIR_COLORS} labels={HAIR_COLOR_LABELS} highlights={HAIR_HIGHLIGHTS} value={look.hairColor} onChange={(hairColor) => setLook({ ...look, hairColor })} />
         <Swatches legend="Cor do colete" name="outfit" colors={OUTFIT_COLORS} value={look.outfit} onChange={(outfit) => setLook({ ...look, outfit })} />
-        <p className="text-sm text-ink-soft">Chapéus, mochilas e outros itens chegam com a loja, na fase da jornada.</p>
+        <p className="text-sm text-ink-soft">Penteados, roupas, calçados e acessórios ficam na Loja. Com uma roupa da loja, o colete fica guardado.</p>
         {!state.ok && <FormMessage message={state.message} />}
         <SubmitButton pendingText="Salvando..." className="w-full sm:w-auto sm:justify-self-start">Salvar avatar</SubmitButton>
       </div>
