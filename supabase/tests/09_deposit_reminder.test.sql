@@ -44,6 +44,13 @@ begin
   if not exists (select 1 from public.notifications where kind = 'deposito_mes' and title like 'Lembrete: depósito de dezembro') then
     raise exception 'FALHA: texto do dia 10';
   end if;
+
+  -- Aviso extra de 30/12/2026; outros dias 30 não avisam.
+  if public.create_deposit_reminders('2026-12-30') <> n1 then raise exception 'FALHA: aviso de 30/12'; end if;
+  if not exists (select 1 from public.notifications where kind = 'deposito_mes' and title = 'Último lembrete: depósito de dezembro') then
+    raise exception 'FALHA: texto de 30/12';
+  end if;
+  if public.create_deposit_reminders('2027-01-30') <> 0 then raise exception 'FALHA: avisou em 30/01'; end if;
 end $$;
 
 -- Integrante não chama a função.
