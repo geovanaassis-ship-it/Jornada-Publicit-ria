@@ -16,7 +16,8 @@ Plataforma de gestão do TCC de Publicidade e Propaganda da equipe (cliente: Bal
 | 4 | Avisos no site, e-mails pelo Gmail da USCS e lembretes diários de prazo | **Pronta** (configurar o passo 6) |
 | 5 | Indicadores: ritmo semanal, prazos, carga, disciplinas e participação | **Pronta** e no ar (sem SQL novo) |
 | 6 | Mapa da jornada que anda pelas entregas, XP, moedas, níveis, conquistas, loja de itens do avatar | **Pronta** (rodar o SQL 006) |
-| 7 | Revisão final e publicação | — |
+| Extras | Financeiro (depósitos, gastos, meta do grupo) e Brainstorm (nuvem de ideias com nota de 1 a 5) | **Prontos** (rodar os SQL 008 e 009) |
+| 7 | Revisão final: segurança, acessibilidade, celular, correção do voto no Brainstorm | **Pronta** e no ar (sem SQL novo) |
 
 ## Como colocar no ar
 
@@ -99,7 +100,7 @@ npm run dev
 src/
   app/(auth)/          login, configuração inicial, troca de senha
   app/(app)/           área logada (barra lateral + páginas)
-  app/painel-de-estilo painel visual público para aprovação do estilo
+  app/painel-de-estilo painel visual do estilo (só com login)
   features/<domínio>/  actions.ts (gravações), queries.ts (leituras), schemas.ts (validação), components/
   components/          ui/ (botões, campos, diálogos), layout/, avatar/, art/ (ilustrações SVG)
   lib/                 supabase/ (clientes), auth.ts, env.ts, dates.ts
@@ -115,3 +116,5 @@ docs/DECISOES.md       decisões técnicas e o porquê
 - Toda gravação passa por uma Server Action que valida os dados (Zod) e confere a permissão, e o banco confere de novo com RLS.
 - A chave secreta do Supabase só é usada no servidor (`src/lib/supabase/admin.ts`, marcado `server-only`).
 - O histórico (`activity_log`) é gravado por triggers e não pode ser alterado nem apagado pelos usuários.
+- Cabeçalhos de segurança em todas as páginas (`next.config.ts`): o site não abre dentro de outro site, não envia formulários para fora e não pede câmera, microfone nem localização.
+- Todas as tabelas têm RLS; nada é apagado de verdade, só arquivado (`archived_at`).

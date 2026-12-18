@@ -40,12 +40,24 @@ export async function voteIdea(ideaId: string, score: number): Promise<ActionSta
   if (!me) return NOT_LOGGED;
   if (!id.safeParse(ideaId).success || !Number.isInteger(score) || score < 0 || score > 5) return { ok: false, message: "Nota inválida." };
   const supabase = await createClient();
-  const { error } =
-    score === 0
-      ? await supabase.from("idea_votes").delete().eq("idea_id", ideaId).eq("profile_id", me.id)
-      : await supabase.from("idea_votes").upsert({ idea_id: ideaId, score, updated_at: new Date().toISOString() }, { onConflict: "idea_id,profile_id" });
-  if (error) return { ok: false, message: friendlyDbError(error) };
-  return done(score ? "Nota salva." : "Voto retirado.");
+  if (score === 0) {
+    const { error } = await supabase.from("idea_votes").delete().eq("idea_id", ideaId).eq("profile_id", me.id);
+    if (error) return { ok: false, message: friendlyDbError(error) };
+    return done("Voto retirado.");
+  }
+  // Sem "upsert": o banco só deixa mudar a nota (não a ideia nem o dono do voto).
+  const { data: updated, error: updateError } = await supabase
+    .from("idea_votes")
+    .update({ score, updated_at: new Date().toISOString() })
+    .eq("idea_id", ideaId)
+    .eq("profile_id", me.id)
+    .select("idea_id");
+  if (updateError) return { ok: false, message: friendlyDbError(updateError) };
+  if (!updated?.length) {
+    const { error } = await supabase.from("idea_votes").insert({ idea_id: ideaId, score });
+    if (error) return { ok: false, message: friendlyDbError(error) };
+  }
+  return done("Nota salva.");
 }
 
 export async function setIdeaStatus(ideaId: string, status: string): Promise<ActionState> {
