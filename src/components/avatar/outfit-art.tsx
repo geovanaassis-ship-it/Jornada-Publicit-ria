@@ -167,6 +167,62 @@ export function topLook(id: ShopItemId | null): TopLook | null {
           </g>
         ),
       };
+    case "corpete_circo":
+      return {
+        sleeve: "#1F2F5A",
+        node: (
+          <g>
+            <path d={TORSO} fill="#1F2F5A" {...stroke} />
+            <path d="M54 116 Q80 110 106 116 L106 121 Q80 115 54 121 Z" fill="#F4EDE2" {...thin} />
+            <path d="M66 120 L80 146 L94 120" fill="none" stroke="#D9A441" strokeWidth="2" />
+            <path d="M62 146 L80 154 L98 146" fill="#1F2F5A" {...thin} />
+            <circle cx="52" cy="119" r="7.5" fill="#7A1F2B" {...stroke} strokeWidth="2" />
+            <circle cx="108" cy="119" r="7.5" fill="#7A1F2B" {...stroke} strokeWidth="2" />
+            <Bow x={80} y={110} color="#E2B94C" s={1.1} />
+          </g>
+        ),
+      };
+    case "sueter_palhaco":
+      return {
+        sleeve: "#F4C7DA",
+        node: (
+          <g>
+            <path d={TORSO} fill="#F4C7DA" {...stroke} />
+            <path d="M58 108 Q64 116 70 110 Q75 117 80 111 Q85 117 90 110 Q96 116 102 108 Q80 100 58 108 Z" fill="#B77AC7" {...stroke} strokeWidth="1.8" />
+            <Bow x={80} y={113} color="#4F6FC7" s={0.8} />
+            {[124, 134, 144].map((y) => <circle key={y} cx="80" cy={y} r="3.2" fill="#FFFFFF" {...thin} />)}
+            <path d={starPath(96, 130, 3)} fill="#B77AC7" />
+          </g>
+        ),
+      };
+    case "traje_heroina":
+      return {
+        sleeve: "#22202B",
+        node: (
+          <g>
+            <path d={TORSO} fill="#22202B" {...stroke} />
+            <path d="M54 114 C60 124 60 136 54 146 L52 146 Z M106 114 C100 124 100 136 106 146 L108 146 Z" fill="#E0307E" />
+            <path d="M66 110 Q80 128 94 110" fill="none" stroke="#7B4FA3" strokeWidth="3" />
+            <path d="M56 140 L80 147 L104 140" fill="none" stroke="#E0307E" strokeWidth="2.4" />
+          </g>
+        ),
+      };
+    case "uniforme_estelar":
+      return {
+        sleeve: "#1E1E24",
+        node: (
+          <g>
+            <path d={TORSO} fill="#1E1E24" {...stroke} />
+            <path d="M66 106 L68 112 L92 112 L94 106" fill="#2B2A3F" {...thin} />
+            <path d="M56 112 L60 108 M104 112 L100 108" stroke="#3E8EDB" strokeWidth="3" />
+            <circle cx="80" cy="122" r="7" fill="#F4E7B8" {...thin} />
+            <path d={starPath(80, 122, 4)} fill="none" stroke="#1E1E24" strokeWidth="1.2" />
+            <path d={starPath(80, 134, 2.8)} fill="#F4E7B8" />
+            <path d={starPath(80, 141, 2)} fill="#F4E7B8" />
+            <circle cx="80" cy="146" r="1" fill="#F4E7B8" />
+          </g>
+        ),
+      };
     default:
       return null;
   }
@@ -235,6 +291,47 @@ export function BottomArt({ id }: { id: ShopItemId | null }) {
           <Spots points={[[60, 146], [74, 144], [92, 147], [101, 152], [62, 160], [70, 172], [57, 182], [68, 184], [92, 164], [99, 178], [90, 184], [104, 182]]} />
         </g>
       );
+    case "saia_arlequim":
+      return (
+        <g>
+          <path d="M58 138 L102 138 L114 168 L46 168 Z" fill="#F4EDE2" {...stroke} />
+          {[52, 66, 80, 94, 108].map((x) => (
+            <path key={x} d={`M${x - 7} 140 L${x + 7} 140 L${x} 174 Z`} fill="#7A1F2B" {...thin} />
+          ))}
+          {[52, 66, 80, 94, 108].map((x, i) => (
+            <circle key={x} cx={x} cy="176" r="3.4" fill={i % 2 ? "#2E4FB8" : "#D93636"} {...thin} strokeWidth="1" />
+          ))}
+          {[59, 73, 87, 101].map((x) => <path key={x} d={starPath(x, 152, 3)} fill="#E2B94C" />)}
+          <path d="M57 139 L103 139" stroke="#1F2F5A" strokeWidth="3" />
+        </g>
+      );
+    case "calca_coracao":
+      return (
+        <g>
+          {wide("#B9A3D9")}
+          <path d="M62 164 C58 160 62 155 65 159 C68 155 72 160 68 164 L65 168 Z" fill="#F48FB1" {...thin} />
+          <path d="M94 172 C90 168 94 163 97 167 C100 163 104 168 100 172 L97 176 Z" fill="#F48FB1" {...thin} />
+        </g>
+      );
+    case "legging_heroina":
+      return (
+        <g>
+          <path d="M57 138 L103 138 L98 187 L83 187 L80 152 L77 187 L62 187 Z" fill="#22202B" {...stroke} />
+          <path d="M60 146 C64 160 64 172 64 186 M100 146 C96 160 96 172 96 186" stroke="#E0307E" strokeWidth="2.6" fill="none" />
+        </g>
+      );
+    case "calca_tatica":
+      return (
+        <g>
+          <path d="M57 138 L103 138 L98 187 L83 187 L80 152 L77 187 L62 187 Z" fill="#1E1E24" {...stroke} />
+          <path d="M58 148 L78 148 M82 148 L102 148" stroke="#6B7280" strokeWidth="3" />
+          <path d="M60 158 L72 158 L72 162 M100 158 L88 158 L88 162" fill="none" stroke="#3E8EDB" strokeWidth="2" />
+          <circle cx="70" cy="172" r="6" fill="#4B5563" {...thin} />
+          <circle cx="90" cy="172" r="6" fill="#4B5563" {...thin} />
+          <path d={starPath(70, 172, 3.4)} fill="#F4E7B8" />
+          <path d={starPath(90, 172, 3.4)} fill="#F4E7B8" />
+        </g>
+      );
     default:
       return null;
   }
@@ -282,6 +379,23 @@ export function ShoesArt({ id }: { id: ShopItemId | null }) {
           <path d="M66 180 L74 180 M66 184 L74 184 M86 180 L94 180 M86 184 L94 184" stroke="#FFFFFF" strokeWidth="1.4" />
           <circle cx="76" cy="190" r="2" fill="#FFFFFF" {...thin} strokeWidth="0.8" />
           <circle cx="84" cy="190" r="2" fill="#FFFFFF" {...thin} strokeWidth="0.8" />
+        </g>
+      );
+    case "cano_alto_rosa":
+      return (
+        <g>
+          {pair("#22202B", "#FFFFFF", 3, 176)}
+          <path d="M66 180 L74 180 M66 184 L74 184 M86 180 L94 180 M86 184 L94 184" stroke="#E0307E" strokeWidth="1.6" />
+          <path d="M56 190 C58 187 62 187 64 190 L64 195 L55 195 Z M104 190 C102 187 98 187 96 190 L96 195 L105 195 Z" fill="#FFFFFF" {...thin} />
+        </g>
+      );
+    case "botas_estelares":
+      return (
+        <g>
+          {pair("#1E1E24", "#9AA3A8", 4, 170)}
+          <path d="M60 176 L78 176 M82 176 L100 176" stroke="#4B5563" strokeWidth="3" />
+          <path d={starPath(69, 186, 2.6)} fill="#F4E7B8" />
+          <path d={starPath(91, 186, 2.6)} fill="#F4E7B8" />
         </g>
       );
     default:
@@ -332,6 +446,58 @@ export function AccessoryArt({ id }: { id: ShopItemId | null }) {
           <path d="M58 140 C58 158 72 164 80 156" stroke="#9AA3A8" strokeWidth="1.4" strokeDasharray="2 1.2" />
           <path d={starPath(66, 156, 3)} fill="#E3E7E9" {...thin} strokeWidth="0.9" />
           <path d={starPath(78, 159, 2.4)} fill="#E3E7E9" {...thin} strokeWidth="0.9" />
+        </g>
+      );
+    case "xale_lua":
+      return (
+        <g>
+          <path d="M50 112 C60 103 100 103 110 112 L118 142 Q109 136 101 144 Q91 137 80 146 Q69 137 59 144 Q51 136 42 142 Z" fill="#7FA8D9" {...stroke} />
+          <path d="M45 132 Q52 128 59 134 Q69 128 80 136 Q91 128 101 134 Q108 128 115 132" fill="none" stroke="#3E5C99" strokeWidth="4" />
+          {[[60, 118], [72, 124], [88, 124], [100, 118], [66, 132], [94, 132]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="2" fill="#B9D2EE" />
+          ))}
+          <path d={starPath(80, 112, 3.6)} fill="#FFFFFF" {...thin} strokeWidth="0.9" />
+          <path d={starPath(57, 124, 2.8)} fill="#E2B94C" />
+          <path d={starPath(103, 126, 2.8)} fill="#E2B94C" />
+          <path d="M112 132 A5 5 0 1 1 106 126 A4 4 0 1 0 112 132 Z" fill="#E2B94C" />
+          <path d="M59 144 L59 150 M101 144 L101 150" stroke="#C9C2BA" strokeWidth="1" />
+          <path d="M59 150 l-2 3 l2 3 l2 -3 Z M101 150 l-2 3 l2 3 l2 -3 Z" fill="#DDEBF7" {...thin} strokeWidth="0.8" />
+        </g>
+      );
+    case "copo_refri":
+      return (
+        <g>
+          <path d="M122 126 L126 116" stroke="#E0607E" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M108 128 L126 128 L124 156 L110 156 Z" fill="#DDEBF7" fillOpacity="0.85" {...stroke} strokeWidth="1.8" />
+          <path d="M109 134 L125 134 L124 155 L110 155 Z" fill="#6B2A1A" />
+          <rect x="111" y="135" width="5" height="5" rx="1" fill="#E9F3FB" opacity="0.85" />
+          <rect x="117" y="138" width="5" height="5" rx="1" fill="#E9F3FB" opacity="0.85" />
+          <circle cx="116" cy="151" r="6.5" fill="none" />
+        </g>
+      );
+    case "balao_estrela":
+      return (
+        <g>
+          <path d="M44 148 C40 120 30 96 24 74" fill="none" stroke={INK} strokeWidth="1" />
+          <circle cx="22" cy="56" r="17" fill="#C0367A" {...stroke} />
+          <path d={starPath(17, 52, 7)} fill="#F2B33D" />
+          <path d={starPath(29, 62, 5)} fill="#7B4FA3" />
+          <path d="M14 46 Q18 42 24 42" fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="2" strokeLinecap="round" />
+          <path d="M20 73 L24 73 L22 76 Z" fill="#C0367A" {...thin} />
+        </g>
+      );
+    case "pulseiras_spike":
+      return (
+        <g>
+          {[44, 116].map((x) => (
+            <g key={x}>
+              <rect x={x - 8} y="139" width="16" height="7" rx="3" fill="#24305E" {...thin} />
+              {[-5, 0, 5].map((d) => (
+                <path key={d} d={`M${x + d - 1.6} 139 L${x + d} 135 L${x + d + 1.6} 139 Z`} fill="#E3E7E9" {...thin} strokeWidth="0.8" />
+              ))}
+              <path d={`M${x - 7} 142.5 L${x + 7} 142.5`} stroke="#F4EDE2" strokeWidth="1" strokeDasharray="1 1.5" />
+            </g>
+          ))}
         </g>
       );
     default:

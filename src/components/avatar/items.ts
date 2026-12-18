@@ -68,6 +68,28 @@ export const SHOP_ITEMS = [
   { id: "gravata_estrela", name: "Gravata de estrela", slot: "accessory", price: 30 },
   { id: "bolsa_ombro", name: "Bolsinha de ombro", slot: "accessory", price: 40 },
   { id: "corrente_cintura", name: "Corrente de estrelas", slot: "accessory", price: 25 },
+  // Coleção circo, cosmos e heroínas (dezembro de 2026).
+  { id: "touca_saquinho", name: "Touquinha de saquinho rosa", slot: "hat", price: 30 },
+  { id: "antenas_alien", name: "Antenas de alienígena", slot: "hat", price: 35 },
+  { id: "chapeu_palhaco", name: "Chapéu de palhacinho", slot: "hat", price: 35 },
+  { id: "capuz_gato", name: "Capuz de gatinho estelar", slot: "hat", price: 45 },
+  { id: "capuz_heroina", name: "Capuz de heroína", slot: "hat", price: 45 },
+  { id: "mascara_heroi", name: "Máscara de herói", slot: "glasses", price: 30 },
+  { id: "corpete_circo", name: "Corpete de circo", slot: "top", price: 65 },
+  { id: "sueter_palhaco", name: "Suéter de palhacinho", slot: "top", price: 50 },
+  { id: "traje_heroina", name: "Traje de heroína", slot: "top", price: 60 },
+  { id: "uniforme_estelar", name: "Uniforme estelar", slot: "top", price: 60 },
+  { id: "saia_arlequim", name: "Saia de arlequim", slot: "bottom", price: 60 },
+  { id: "calca_coracao", name: "Calça de coraçõezinhos", slot: "bottom", price: 45 },
+  { id: "legging_heroina", name: "Legging de heroína", slot: "bottom", price: 45 },
+  { id: "calca_tatica", name: "Calça tática estelar", slot: "bottom", price: 50 },
+  { id: "cano_alto_rosa", name: "Cano alto de cadarço rosa", slot: "shoes", price: 40 },
+  { id: "botas_estelares", name: "Botas estelares", slot: "shoes", price: 50 },
+  { id: "xale_lua", name: "Xale de crochê lunar", slot: "accessory", price: 55 },
+  { id: "copo_refri", name: "Copo de refri gelado", slot: "accessory", price: 20 },
+  { id: "balao_estrela", name: "Balão de estrelas", slot: "accessory", price: 30 },
+  { id: "pulseiras_spike", name: "Pulseiras de spikes", slot: "accessory", price: 30 },
+  { id: "capa_estrelada", name: "Capa de céu estrelado", slot: "back", price: 70 },
 ] as const satisfies readonly { id: string; name: string; slot: ItemSlot; price: number }[];
 
 export type ShopItemId = (typeof SHOP_ITEMS)[number]["id"];

@@ -155,6 +155,52 @@ export function HatArt({ id }: { id: ShopItemId | null }) {
           <circle cx="110" cy="44" r="3.6" fill="#F2B33D" stroke={INK} strokeWidth="1.2" />
         </g>
       );
+    case "touca_saquinho":
+      return (
+        <g>
+          <path d="M40 62 C36 34 56 22 80 22 C104 22 124 34 120 62 Q110 54 100 58 Q90 50 80 56 Q70 50 60 58 Q50 54 40 62 Z" fill="#F4A6C4" fillOpacity="0.92" {...stroke} />
+          <path d="M54 34 L60 46 M96 30 L92 44 M74 26 L78 36 M108 44 L100 50" stroke="#fff" strokeOpacity="0.6" strokeWidth="1.6" />
+          <path d="M46 32 C40 22 36 16 44 12 C48 18 50 22 50 30 Z M114 32 C120 22 124 16 116 12 C112 18 110 22 110 30 Z" fill="#F4A6C4" {...stroke} strokeWidth="1.8" />
+          <path d="M45 29 L51 27 M115 29 L109 27" stroke="#B77AC7" strokeWidth="3" />
+        </g>
+      );
+    case "antenas_alien":
+      return (
+        <g>
+          <path d="M68 36 C66 24 64 16 60 8 M92 36 C94 24 96 16 100 8" fill="none" stroke={INK} strokeWidth="5.4" strokeLinecap="round" />
+          <path d="M68 36 C66 24 64 16 60 8 M92 36 C94 24 96 16 100 8" fill="none" stroke="#9BC26B" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="60" cy="7" r="6" fill="#9BC26B" {...stroke} />
+          <circle cx="100" cy="7" r="6" fill="#9BC26B" {...stroke} />
+          <circle cx="58" cy="5" r="1.8" fill="#fff" opacity="0.7" />
+          <circle cx="98" cy="5" r="1.8" fill="#fff" opacity="0.7" />
+        </g>
+      );
+    case "chapeu_palhaco":
+      return (
+        <g transform="rotate(12 80 40)">
+          <path d="M60 44 L80 2 L100 44 Z" fill="#2B2A5E" {...stroke} />
+          <path d="M70 23 L75 23 L72 32 L67 32 Z M85 23 L90 23 L93 32 L88 32 Z M76 13 L84 13 L82 18 L78 18 Z M63 37 L70 37 L68 43 L61 43 Z M80 37 L88 37 L90 43 L82 43 Z" fill="#F4C7DA" />
+          <ellipse cx="80" cy="44" rx="22" ry="4" fill="#F4C7DA" {...stroke} strokeWidth="1.6" />
+          <path d={starPath(80, 1, 6)} fill="#F2B33D" {...stroke} strokeWidth="1.4" />
+        </g>
+      );
+    case "capuz_gato":
+      return (
+        <g>
+          <path d="M40 40 L42 14 L62 26 Z M120 40 L118 14 L98 26 Z" fill="#1E1E24" {...stroke} />
+          <path d="M45 30 L46 20 L55 26 M115 30 L114 20 L105 26" fill="none" stroke="#3E8EDB" strokeWidth="2" />
+          <path fillRule="evenodd" d="M30 66 a50 48 0 1 0 100 0 a50 48 0 1 0 -100 0 Z M45 75 a35 31 0 1 0 70 0 a35 31 0 1 0 -70 0 Z" fill="#1E1E24" {...stroke} />
+          <path fill="none" d="M45 75 a35 31 0 1 0 70 0 a35 31 0 1 0 -70 0 Z" stroke="#3E8EDB" strokeWidth="3" />
+        </g>
+      );
+    case "capuz_heroina":
+      return (
+        <g>
+          <path fillRule="evenodd" d="M30 66 a50 48 0 1 0 100 0 a50 48 0 1 0 -100 0 Z M45 75 a35 31 0 1 0 70 0 a35 31 0 1 0 -70 0 Z" fill="#22202B" {...stroke} />
+          <path fill="none" d="M45 75 a35 31 0 1 0 70 0 a35 31 0 1 0 -70 0 Z" stroke="#E0307E" strokeWidth="3" />
+          <path d="M44 50 C52 34 64 28 80 27" fill="none" stroke="#7B4FA3" strokeWidth="2" />
+        </g>
+      );
     default:
       return null;
   }
@@ -212,6 +258,15 @@ export function GlassesArt({ id }: { id: ShopItemId | null }) {
           <path d="M54 76 L66 76 M94 76 L106 76" stroke="#fff" strokeOpacity="0.45" strokeWidth="2" />
         </g>
       );
+    case "mascara_heroi":
+      return (
+        <path
+          fillRule="evenodd"
+          d="M44 72 C54 64 70 68 80 74 C90 68 106 64 116 72 C118 84 108 92 96 90 C88 89 84 84 80 84 C76 84 72 89 64 90 C52 92 42 84 44 72 Z M57 79 a8 7 0 1 0 16 0 a8 7 0 1 0 -16 0 Z M87 79 a8 7 0 1 0 16 0 a8 7 0 1 0 -16 0 Z"
+          fill="#1E1E24"
+          {...stroke}
+        />
+      );
     default:
       return null;
   }
@@ -254,6 +309,26 @@ export function BackArt({ id, layer }: { id: ShopItemId | null; layer: "behind" 
       );
     }
     return null;
+  }
+  if (id === "capa_estrelada") {
+    if (layer === "behind") {
+      return (
+        <g>
+          <path d="M50 104 C34 134 26 168 20 196 Q80 208 140 196 C134 168 126 134 110 104 Z" fill="#1F2A55" {...stroke} />
+          <path d="M22 192 Q80 204 138 192" fill="none" stroke="#D9A441" strokeWidth="2" />
+          {([[34, 170, 4], [126, 160, 4], [30, 140, 2.6], [130, 130, 2.6], [40, 186, 2.4], [120, 186, 3]] as const).map(([x, y, r]) => (
+            <path key={`${x}-${y}`} d={starPath(x, y, r)} fill="#E2B94C" />
+          ))}
+          <path d="M131 178 A5 5 0 1 1 125 172 A4 4 0 1 0 131 178 Z" fill="#E2B94C" />
+        </g>
+      );
+    }
+    return (
+      <g>
+        <path d="M58 106 C56 116 54 128 52 140 M102 106 C104 116 106 128 108 140" fill="none" stroke="#D9A441" strokeWidth="2" />
+        <path d={starPath(80, 110, 4)} fill="#E2B94C" stroke={INK} strokeWidth="1.2" />
+      </g>
+    );
   }
   if (id === "asas") {
     if (layer === "behind") {
